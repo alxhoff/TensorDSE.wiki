@@ -1,3 +1,25 @@
 # Creation Application Graph
 
 `dump_ops_test.py` on the `summarize_graph` branch generates CSV data defining the model's layers and layer parameters. Example output can be found on the `optimization` branch in `OptimizationTensorflow/src/main/resources/model_summaries` which is where they are also read in from in the Java program.
+
+## CSV columns
+
+### task_name
+
+Operations for a layer
+
+### task_type
+
+Elementary operation information
+
+### task_inputs
+
+Gives the input task_names to the current task_name
+
+### output_tensor_shape
+
+Output tensor shape for current task
+
+## Recreating model application graph 
+
+Recreating the model and the intermediate inter-layer tensor sizes is done by stepping backwards from the model output, using the `task_inputs` and the corresponding `output_tensor_shape`s for the inputs, setting the input size as the as the largest of these inputs.
