@@ -10,7 +10,6 @@ Runs inference on a model passing in random inputs and generates times, memory c
 
 ### Workflow
 
-- Create single layer models for each operation supported by each device, with different parameters (input size, kernel size etc.)
-     See `models_creation.py` inside the `benchmarking/scripts` folder for the original script used. Also useful is the program `netron` for visualizing the created models.
+- Create single layer models for each operation supported by each device, with different parameters (input size, kernel size etc.). See `models_creation.py` inside the `benchmarking/scripts` folder for the original script used. Also useful is the program `netron` for visualizing the created models.
 - Compile models when necessary (Coral)
 - 
