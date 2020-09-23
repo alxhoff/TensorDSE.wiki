@@ -41,3 +41,25 @@ Tells the operation name, the target hardware, type, the threads/shaves, first c
 # Building
 
 `grade run` from inside the OptimizationTensorflow.
+
+# Files
+
+## `OptimizationTensorflow.java`
+
+~main
+
+## `ExternalEvaluator.java`
+
+Implements the evaluator used in the EA, using the sum of the cost functions for each mapped operation. Taking the costs from the provided costfile.
+
+## `ExternalEvaluator2obj.java` 
+
+Work in progress for a multi-objective evaluator.
+
+## `FullSpecDef.java`
+
+"Full specification definition", contains the application graph, the architecture (inc comms), and possible mappings (mapping constraints).
+
+## `OpCosts.java`
+
+Generates cost hashtable from CSV costfile. Comm costs (line 49) are taken as the minimum (simplest version of operation) execution times
