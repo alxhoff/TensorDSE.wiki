@@ -27,3 +27,13 @@ Recreating the model and the intermediate inter-layer tensor sizes is done by st
 ## DSE Java integration
 
 Read in in `FullSpecDef.java` as the `modelsummary`
+
+# Running Optimization
+
+## Script for automated runs
+
+The script in the `optimization` branch `testsh_example_model.sh` will run multiple runs, given EA parameters of the specified model, given by its summary CSV and the cost models found in `OptimizationTensorflow/src/main/resources/costfiles`.
+
+### Costfiles
+
+Tells the operation name, the target hardware, type, the threads/shaves, first co-efficient(a) and second co-efficient(b) given the linear regression function of y = ax + b.
