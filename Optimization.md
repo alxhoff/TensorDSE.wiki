@@ -37,3 +37,7 @@ The script in the `optimization` branch `testsh_example_model.sh` will run multi
 ### Costfiles
 
 Tells the operation name, the target hardware, type, the threads/shaves, first co-efficient(a) and second co-efficient(b) given the linear regression function of y = ax + b.
+
+# Building
+
+`grade run` from inside the OptimizationTensorflow.
