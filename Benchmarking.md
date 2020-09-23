@@ -14,5 +14,15 @@ Runs inference on a model passing in random inputs and generates times, memory c
 - Compile models when necessary (Coral)
 - Execute models on target hardware and save results in CSV format. The original scripts can be found on the `benchmark_tool` branch in the `scripts` folder.
 
+## Data Analysis
+
+Inside the `data_fitting` branch are some scripts for doing both data presentation as well as scripts to analyze the results. 
+
+Namely:
+- `type_impact.py` shows the performance impact of different input data types
+- `bar_graphs.py` generates the figures from the original thesis
+- `data_analysis.py` script that performs linear regression to generate the linear cost functions from the thesis
+- `fit_to_surface.py` original attempt to create higher order cost functions (this will be key going forward!)
+
 ## Improvements
 - Get more accurate models for communication overhead. Coral might offer some functionalities for doing this now or maybe the USB Linux subsystem can be leveraged to get accurate timing from the kernel.
