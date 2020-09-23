@@ -23,3 +23,7 @@ Output tensor shape for current task
 ## Recreating model application graph 
 
 Recreating the model and the intermediate inter-layer tensor sizes is done by stepping backwards from the model output, using the `task_inputs` and the corresponding `output_tensor_shape`s for the inputs, setting the input size as the as the largest of these inputs.
+
+## DSE Java integration
+
+Read in in `FullSpecDef.java` as the `modelsummary`
