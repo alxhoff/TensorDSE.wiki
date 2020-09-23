@@ -32,7 +32,7 @@ Read in in `FullSpecDef.java` as the `modelsummary`
 
 ## Script for automated runs
 
-The script in the `optimization` branch `testsh_example_model.sh` will run multiple runs, given EA parameters of the specified model, given by its summary CSV and the cost models found in `OptimizationTensorflow/src/main/resources/costfiles`.
+The script in the `optimization` branch `testsh_example_model.sh` will run multiple runs, given EA parameters of the specified model, given by its summary CSV and the cost models found in `OptimizationTensorflow/src/main/resources/costfiles`. The cost files store the costs for all the required operations of a model.
 
 ### Costfiles
 
