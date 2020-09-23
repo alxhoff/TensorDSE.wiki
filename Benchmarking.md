@@ -8,3 +8,9 @@ To make it work with the Coral (at the time, maybe still not the case) a modific
 ### Purpose
 Runs inference on a model passing in random inputs and generates times, memory consumption and flops for each operation. Does not do TPU models on a layer-bt-layer basis as the TPU model is compiler into one custom operations. This is why in the original work the TPU was benchmarked using models consisting of single layers.
 
+### Workflow
+
+- Create single layer models for each operation supported by each device, with different parameters (input size, kernel size etc.)
+     See `models_creation.py` inside the `benchmarking/scripts` folder for the original script used. Also useful is the program `netron` for visualizing the created models.
+- Compile models when necessary (Coral)
+- 
