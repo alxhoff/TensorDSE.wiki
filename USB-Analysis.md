@@ -1,4 +1,21 @@
 # Benchmarking Google's Coral Edge TPU - USB Analysis
+## Project Filestructure
+
+```
+├── analyze.py
+├── cmpile.py
+├── convert.py
+├── deploy.py
+├── docker.py
+├── models
+├── parse.py
+├── plot.py
+├── results
+├── schema
+├── shark.py
+├── tflite
+└── utils.py
+```
 ## Introduction
 Within the broader context of the Project, we are searching for the optimal mapping/path to distribute the inference of a ML model across heterogeneous devices. This work aimed to better a model's inference measurements by analyzing the USB traffic that occurs during said deployment on Google's coral edge.
 
@@ -21,3 +38,6 @@ The main purpose of `convert.py` located at `benchmarking/usb_analysis/` is to r
         With count it is set the number of deployments done.
         default: 1
 ```
+
+4 directories, 9 files
+
