@@ -3,19 +3,20 @@
 
 ```
 Located at benchmarking/usb_analysis
-├── analyze.py
-├── cmpile.py
-├── convert.py
-├── deploy.py
-├── docker.py
+
+├── analyze.py         (Callable)
+├── cmpile.py          (Callable)
+├── convert.py         (Callable)
+├── deploy.py          (Callable)
+├── docker.py          (Library)
 ├── models/
-├── parse.py
-├── plot.py
+├── parse.py           (Not Implemented Fully - JSON Alternative to Python Helper Methods)
+├── plot.py            (Callable)
 ├── results/
 ├── schema/
-├── shark.py
+├── shark.py           (Callable)
 ├── tflite/
-└── utils.py
+└── utils.py           (Library)
 ```
 ## Introduction
 Within the broader context of the Project, we are searching for the optimal mapping/path to distribute the inference of a ML model across heterogeneous devices. This work aimed to better a model's inference measurements by analyzing the USB traffic that occurs during said deployment on Google's coral edge.
@@ -26,7 +27,7 @@ The first step taken was to create a way of splitting a `tflite model` into its 
 
 With use of the [flatbuffers compiler](https://google.github.io/flatbuffers/index.html#flatbuffers_overview), we are able to generate a group of python helper classes that are callable during runtime. They allow us to retrieve information regarding the model which we aim to obtain our single operation models from. With use of  `flatc --python schema.fbs <model>.tflite` the helper classes are placed within a folder called tflite and can be called at runtime if imported correctly.
 
-The main purpose of `convert.py` located at `benchmarking/usb_analysis/` is to receive as an input a tflite model and through the already generated python helper classes from `flatc`, split this model into single layer/operation sub-models. After the helper methods are imported, the script will go through all Operations within the model and call onto their respective processing functions that will in effect recreate this operation and convert it into a single tflite model.
+The main purpose of `convert.py` located at `benchmarking/usb_analysis/` is to receive as an input a tflite model and through the already generated python helper classes from `flatc`, split this model into single layer/operation sub-models. After the helper methods are imported, the script will go through all Operations within the model and call onto their respective processing functions that will in effect recreate this operation and convert it into a single tflite model. Afterwards it will directly compile all recreated single models onto the `edge compiler`
 
 ```
     convert.py 
