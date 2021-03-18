@@ -29,9 +29,9 @@ With use of the [flatbuffers compiler](https://google.github.io/flatbuffers/inde
 
 The main purpose of `convert.py` located at `benchmarking/usb_analysis/` is to receive as an input a tflite model and through the already generated python helper classes from `flatc`, split this model into single layer/operation sub-models. After the helper methods are imported, the script will go through all Operations within the model and call onto their respective processing functions that will in effect recreate this operation and convert it into a single tflite model. 
 
-Afterwards it will directly compile all recreated single models onto the `edge compiler`, whose default location will be a docker with a debian image by the name of `debian-docker` (surprise!), then finally copy them back to the designated folder at `models/compiled`.
+Afterwards it will directly compile all recreated single models onto the `edgetpu_compiler`, whose default location will be a docker with a debian image by the name of `debian-docker` (surprise!), then finally copy them back to the designated folder at `models/compiled`.
 
-Finally it will deploy these newly converted models both to the edge and cpu and store their results at `results/edge` and `results/cpu` respectively.
+Finally it will deploy these newly converted models both to the `edge` and `cpu` and store their results at `results/edge` and `results/cpu` respectively. At the end of the deployment, meaningful stats are retrieved from the results, such as their probability density function, mean, standard deviation, etc.
 
 ```
     convert.py 
