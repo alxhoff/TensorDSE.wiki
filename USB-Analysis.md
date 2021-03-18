@@ -1,7 +1,8 @@
 # Benchmarking Google's Coral Edge TPU - USB Analysis
-## Project Filestructure
+## Project Structure
 
 ```
+Located at benchmarking/usb_analysis
 ├── analyze.py
 ├── cmpile.py
 ├── convert.py
