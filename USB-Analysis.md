@@ -1,6 +1,6 @@
 # Benchmarking Google's Coral Edge TPU - USB Analysis
 ## Project Structure
-
+File structure:
 ```
 Located at benchmarking/usb_analysis
 
@@ -18,6 +18,7 @@ Located at benchmarking/usb_analysis
 ├── tflite/             (Directory - Contains schema generated python helper methods)
 └── utils.py           (Library)
 ```
+
 ## Introduction
 Within the broader context of the Project, we are searching for the optimal mapping/path to distribute the inference of a ML model across heterogeneous devices. This work aimed to better a model's inference measurements by analyzing the USB traffic that occurs during said deployment on Google's coral edge.
 
