@@ -4,18 +4,18 @@
 ```
 Located at benchmarking/usb_analysis
 
-├── analyze.py         (Callable)
-├── cmpile.py          (Callable)
-├── convert.py         (Callable)
-├── deploy.py          (Callable)
+├── analyze.py         (Executable)
+├── cmpile.py          (Executable)
+├── convert.py         (Executable)
+├── deploy.py          (Executable)
 ├── docker.py          (Library)
-├── models/
+├── models/            (Directory - Contains sub-folders with different models)
 ├── parse.py           (Not Implemented Fully - JSON Alternative to Python Helper Methods)
-├── plot.py            (Callable)
-├── results/
-├── schema/
-├── shark.py           (Callable)
-├── tflite/
+├── plot.py            (Executable)
+├── results/           (Directory - Contains subfolders with results from different stages)
+├── schema/            (Directory - Contains schema.fbs)
+├── shark.py           (Executable)
+├── tflite/             (Directory - Contains schema generated python helper methods)
 └── utils.py           (Library)
 ```
 ## Introduction
