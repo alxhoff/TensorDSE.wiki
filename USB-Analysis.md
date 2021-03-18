@@ -10,7 +10,7 @@ With use of the [flatbuffers compiler](https://google.github.io/flatbuffers/inde
 
 The main purpose of `convert.py` located at `benchmarking/reading_tflite_model/` is to receive as an input a tflite model and through the already generated python helper classes from `flatc`, split this model into single layer/operation sub-models. 
 
-`
+```
     convert.py 
     -t or --target
         Target input tflite model to be processed and splitted.
@@ -18,4 +18,4 @@ The main purpose of `convert.py` located at `benchmarking/reading_tflite_model/`
     -c or --count
         Used in the tflite deployment that may occur directly after conversion.
         With count it is set the number of deployments done.
-`
+```
