@@ -8,13 +8,13 @@ Located at benchmarking/usb_analysis
 ├── convert.py
 ├── deploy.py
 ├── docker.py
-├── models
+├── models/
 ├── parse.py
 ├── plot.py
-├── results
-├── schema
+├── results/
+├── schema/
 ├── shark.py
-├── tflite
+├── tflite/
 └── utils.py
 ```
 ## Introduction
@@ -40,5 +40,5 @@ The main purpose of `convert.py` located at `benchmarking/usb_analysis/` is to r
         default: 1
 ```
 
-4 directories, 9 files
+### USB Analysis
 
