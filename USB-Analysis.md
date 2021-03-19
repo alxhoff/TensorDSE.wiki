@@ -142,11 +142,18 @@ This way we finally can compare the USB results to the python and cpu inference 
 - **Mapped Models**: Mobilenet00-03_08-11_16-19_24-27, Mobilenet00-07_16-23, Mobilenet00-07, Mobilenet00-09_21-30, Mobilenet04-07_12-15_20-23_28-30, Mobilenet08-15_23-30, Mobilenet08-15, Mobilenet08-22, Mobilenet10-20 and Mobilenet_21-30.
 
 ### Softmax Layer
-Below there will be two graphs that illustrate one of the single-layer models final results, the `Softmax Layer`. The main takeaways here are that the deviation between python inferences and USB total times are significant, as well as that the submission time plays a large role in the ratio of all sub-processes that compose the total USB timing. This is expected as submission times will be proven later to be constant in regards to model size and such a small and simple model should have a small inference time. 
+Below there will be two graphs that illustrate one of the single-layer models final results, the `Softmax Layer`. The main takeaways here are that the deviation between python inferences and USB total times are significant, as well as that the submission time plays a large role in the ratio of all sub-processes that compose the total USB timing. This is expected as submission times will be proven later to be constant in regards to model size and such a small and simple model should have a small inference time. Also it is noteworthy to mention that the initialization phase has a significant duration even though it only occurs once.
+
 ![sotfmax](https://user-images.githubusercontent.com/62443350/111734276-184cb500-887a-11eb-8c94-3779dc335a48.png)
 ![softmax_pie](https://user-images.githubusercontent.com/62443350/111734294-21d61d00-887a-11eb-8789-2fb3e0c0b5b4.png)
 
-Now a more complex example will be shown, the `MNIST model`.
+Now a more complex example will be shown, the `MNIST model`. The first points to be noticed is the increase in the inference ratio in comparison to the previous pie chart. Since we are now analyzing a more complex model that contains 8 operations, it is expected that the time needed to compute the final results should be longer. Also, the deviation between python and USB total inference times are now shown to be smaller. It is supposed that the time it takes from the arrival of the last URB transfer and python finalizing the deployment's execution is somewhat constant. Therefore, more complex models should show less of a deviation between python and USB inferences as this constant offset is proportionally smaller when increasing the total time of deployment. The inverse case is also seen on simpler models.
+
 ![MNIST](https://user-images.githubusercontent.com/62443350/111735404-416e4500-887c-11eb-8ce6-30a4e613b871.png)
 ![maxpool_pie](https://user-images.githubusercontent.com/62443350/111735423-4cc17080-887c-11eb-90ec-1aaa21c9a7f4.png)
+
+Mobilenet
+
+![mobilenet](https://user-images.githubusercontent.com/62443350/111736225-b4c48680-887d-11eb-8200-a866c2ed7c6f.png)
+![mobilenet_pie](https://user-images.githubusercontent.com/62443350/111736257-c4dc6600-887d-11eb-9a4f-20acc4279983.png)
 
