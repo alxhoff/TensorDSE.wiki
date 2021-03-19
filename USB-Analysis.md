@@ -142,6 +142,11 @@ This way we finally can compare the USB results to the python and cpu inference 
 - **Mapped Models**: Mobilenet00-03_08-11_16-19_24-27, Mobilenet00-07_16-23, Mobilenet00-07, Mobilenet00-09_21-30, Mobilenet04-07_12-15_20-23_28-30, Mobilenet08-15_23-30, Mobilenet08-15, Mobilenet08-22, Mobilenet10-20 and Mobilenet_21-30.
 
 ### Softmax Layer
-Below there will be two graphs that illustrate one of the single-layer models final results. The main takeaways here are that the deviation between python inferences and USB total times are significant, as well as that the submission time plays a large role in the ratio of all sub-processes that compose the total USB timing. This is expected as such a small and simple model would have 
+Below there will be two graphs that illustrate one of the single-layer models final results, the `Softmax Layer`. The main takeaways here are that the deviation between python inferences and USB total times are significant, as well as that the submission time plays a large role in the ratio of all sub-processes that compose the total USB timing. This is expected as submission times will be proven later to be constant in regards to model size and such a small and simple model should have a small inference time. 
 ![sotfmax](https://user-images.githubusercontent.com/62443350/111734276-184cb500-887a-11eb-8c94-3779dc335a48.png)
 ![softmax_pie](https://user-images.githubusercontent.com/62443350/111734294-21d61d00-887a-11eb-8789-2fb3e0c0b5b4.png)
+
+Now a more complex example will be shown, the `MNIST model`.
+![MNIST](https://user-images.githubusercontent.com/62443350/111735404-416e4500-887c-11eb-8ce6-30a4e613b871.png)
+![maxpool_pie](https://user-images.githubusercontent.com/62443350/111735423-4cc17080-887c-11eb-90ec-1aaa21c9a7f4.png)
+
