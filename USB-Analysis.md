@@ -91,4 +91,7 @@ The acknowledgement of successful data transactions from host to tpu. This perio
 - **TPU-Data Transfer**:
 The return of data from the tpu/device.
 
+As the model is deployed, the first event is the sending of an `Interrupt Transfer` from the host to the device. This signals the TPU that it needs its attention and will commence communication soon. Then, the already mentioned initialization phase will begin, where the host describes to the device what format of data will be sent to it and what output data it will expect. Following to that, the host will then send the necessary input data to the USB device. As transfers arrive onto Google's Coral Edge, it will acknowledge these packets back, as well as compute the results. Finally, the TPU will send its results back. When it has sent all data necessary, it will queue an Interrupt that will be eventually polled by the Host, which intends to signal the end of communication between both the Host and the device. However, in the meantime, where the host hasn't polled the device for interrupts, the device will send bulk transfers with empty data. This is showed by the light orange transfers at the end of diagram above.
+
+
 #### Experimental Setup
