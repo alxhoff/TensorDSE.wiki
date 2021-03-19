@@ -129,4 +129,14 @@ The purpose of `shark.py` is to deploy this USB analysis test.
         or the single target (Depends on mode).
 
 ```
-In normal circumstances the script will eventually execute a function called `shark_single_manager` that creates two threads that are shown in the diagram above. One thread will simply deploy the inputted model a `N` number of times, whilst the second thread will listen on the machine's USB interface and filter URB transfers as they come in.
+In normal circumstances the script will eventually execute a function called `shark_single_manager` that creates two threads that are shown in the diagram above. One thread will simply deploy the inputted model a `N` number of times, whilst the second thread will listen on the machine's USB interface and filter URB transfers as they come in. 
+
+This filter is somewhat straight-forward. It checks the source and destination of the incoming packet, its URB Transfer Type, data length and other attributes and will then evaluate if this is packet is supposed to be read or not. If it passes the filter, its necessary information will be saved according to its own attributes onto an object called `UsbTimer' and then appended onto an array. When all URB transfers have come in and the final interrupt arrives, this array of objects will be passed down to the parent thread where it will be processed. There the packets timestamps will be used to obtain the timing of all the sections that compose the total deployment process.
+
+This way we finally can compare the USB results to the python and cpu inference measurements.
+
+## Results
+### Softmax Layer
+![sotfmax](https://user-images.githubusercontent.com/62443350/111734276-184cb500-887a-11eb-8c94-3779dc335a48.png)
+
+![softmax_pie](https://user-images.githubusercontent.com/62443350/111734294-21d61d00-887a-11eb-8789-2fb3e0c0b5b4.png)
