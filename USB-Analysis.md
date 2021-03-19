@@ -97,4 +97,7 @@ As the model is deployed, the first event is the sending of an `Interrupt Transf
 #### Experimental Setup
 Since it is now possible to split models, compile them, deploy them and successfully understand their resulting USB traffic, the next task was to implement a robust test to obtain our wished results. 
 
-Using (pyshark)[http://kiminewt.github.io/pyshark/] we are able to call on methods from within python to listen onto the USB interface and read URB transfers as they come in and read the same fields available at Wireshark's interface.
+Using [pyshark](http://kiminewt.github.io/pyshark/) we are able to call on methods from python to listen onto the USB interface and read URB transfers as they come in and read the same fields available within Wireshark.
+
+The workflow of our test setup is illustrated below:
+![USBworkflow](https://user-images.githubusercontent.com/62443350/111733143-85ab1680-8877-11eb-8011-d67f8db5e87f.png)
