@@ -87,5 +87,8 @@ Occurs during the creation of the interpreter object, necessary within Python to
 - **Host-Data Transfer**:
 The actual data send from host to device.
 - **TPU-Acknowledgement**:
-The acknowledgement of successful data transactions from host to tpu. This period also coincides with the actual inference of the device as it is the exact interval between the last data arrived from host until the first data sent back from the tpu. This is then the time taken to compute the final result.
-- 
+The acknowledgement of successful data transactions from host to tpu. This period also coincides with the actual inference of the device as it is the exact interval between the last data arrived from host until the first data sent back from the tpu. This is then the time taken to compute the necessary result.
+- **TPU-Data Transfer**:
+The return of data from the tpu/device.
+
+#### Experimental Setup
