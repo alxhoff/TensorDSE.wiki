@@ -53,7 +53,7 @@ At the end of the deployment, meaningful stats are retrieved from the results, s
 Once the model splitting, compilation, deployment and statistical analysis was completed, the next step was to analyze the USB traffic through [wireshark](https://www.wireshark.org/) and with help of the USB protocol standards reach a more granular understanding of the deployment process. 
 
 The patterns in which URB transfers take place can be seen below:
-[[/pres/imgs/usbpackets.png]]
+![usbpackets](https://user-images.githubusercontent.com/62443350/111724259-3a880800-8865-11eb-9239-ffd56102d1da.png)
 
 Having understood the patterns in which URB transfers take place during deployment
 
