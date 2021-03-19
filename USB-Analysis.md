@@ -65,7 +65,12 @@ As a device is plugged into a machine, certain device describing packets are req
 
 The `Device Descriptor` will specify general information about the device, but most importantly its number of configurations through the `bNumConfigurations` field. This field, as the name suggests tells how many configurations the plugged device has. In the case of the Coral Edge USB there is only one configuration available.
 
-The `Configuration Descriptor` will specify information regarding the power state of the device, the maximum consumption of energy and also the number of interfaces exposed by it. This number shown by the `bNumInterfaces` field tells us how many `Endpoints` the device has.
+The `Configuration Descriptor` will specify information regarding the power state of the device, the maximum consumption of energy and also the number of interfaces exposed by it. This number shown by the `bNumInterfaces` field tells us how many `Interfaces` the device has. 
+
+The `Interface Descriptor` will specify information regarding the feature it implements as Interfaces are seen as a logical grouping of endpoints that perform a specific function of the device. Apart from that, it also exposes the number of endpoints under it. This number is shown by the `bNumEndpoints` field and that value will show how many `Endpoint Descriptors` are expected. In the case of the Coral Edge USB there is only on interface available. 
+
+Finally, the `Endpoint Descriptors` specify the type of URB Transfers that will be sent and received from their endpoints.
+
 
 
 The patterns in which URB transfers take place can be seen below:
