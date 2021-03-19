@@ -102,7 +102,7 @@ Using [pyshark](http://kiminewt.github.io/pyshark/) we are able to call on metho
 The workflow of our test setup is illustrated below:
 ![USBworkflow](https://user-images.githubusercontent.com/62443350/111733143-85ab1680-8877-11eb-8011-d67f8db5e87f.png)
 
-The purpose of `shark.py` is to deploy the USB analysis test. It can work in different modes - Single, Group, Capture and Debug. Single mode is to run a test on a single model, whilst Group is used to run all models from within a folder specified as a command line argument. Capture and Debug are used only for debugging purposes.
+The purpose of `shark.py` is to deploy this USB analysis test.
 ```
     shark.py [ -m mode ][ -t <target> ][ -f folder ][ -c <count> ]
     -m or --mode
@@ -129,4 +129,4 @@ The purpose of `shark.py` is to deploy the USB analysis test. It can work in dif
         or the single target (Depends on mode).
 
 ```
-In normal circumstances the script will eventually execute a function called `shark_single_manager` that creates two threads that are shown in the diagram above.
+In normal circumstances the script will eventually execute a function called `shark_single_manager` that creates two threads that are shown in the diagram above. One thread will simply deploy the inputted model a `N` number of times, whilst the second thread will listen on the machine's USB interface and filter URB transfers as they come in.
