@@ -152,8 +152,13 @@ Now a more complex example will be shown, the `MNIST model`. The first points to
 ![MNIST](https://user-images.githubusercontent.com/62443350/111735404-416e4500-887c-11eb-8ce6-30a4e613b871.png)
 ![maxpool_pie](https://user-images.githubusercontent.com/62443350/111735423-4cc17080-887c-11eb-90ec-1aaa21c9a7f4.png)
 
-Mobilenet
+Next, the `Mobilenet model` will be shown below. This is the heaviest of our tested models and therefore already shows a drastic increase in its inference ration in comparison to the `MNIST model`. Also, the python and USB total times are shown to be even closer in values. Both occurrences confirm our beliefs stated before.
 
 ![mobilenet](https://user-images.githubusercontent.com/62443350/111736225-b4c48680-887d-11eb-8200-a866c2ed7c6f.png)
 ![mobilenet_pie](https://user-images.githubusercontent.com/62443350/111736257-c4dc6600-887d-11eb-9a4f-20acc4279983.png)
+
+Coming up are now two graphs that show us trends in regards to these models and their increase in complexity.
+
+![overview_trend](https://user-images.githubusercontent.com/62443350/111736745-b6db1500-887e-11eb-8f35-37004d0cd797.png)
+![overview](https://user-images.githubusercontent.com/62443350/111736928-fd307400-887e-11eb-950a-2a62ebd14a22.png)
 
