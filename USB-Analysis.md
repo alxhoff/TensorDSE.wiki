@@ -82,7 +82,10 @@ The patterns in which URB transfers take place can be seen below:
 ![usbpackets](https://user-images.githubusercontent.com/62443350/111724259-3a880800-8865-11eb-9239-ffd56102d1da.png)
 
 The 4 sections are:
-- Initialization Phase:
+- **Initialization Phase**:
 Occurs during the creation of the interpreter object, necessary within Python to deploy a model onto the USB accelerator. Occurs only once independent of how many times a model will be deployed.
-- Host-Data Transfer:
+- **Host-Data Transfer**:
+The actual data send from host to device.
+- **TPU-Acknowledgement**:
+The acknowledgement of successful data transactions from host to tpu. This period also coincides with the actual inference of the device as it is the exact interval between the last data arrived from host until the first data sent back from the tpu. This is then the time taken to compute the final result.
 - 
