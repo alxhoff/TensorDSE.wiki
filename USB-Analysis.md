@@ -147,16 +147,19 @@ Below there will be two graphs that illustrate one of the single-layer models fi
 ![sotfmax](https://user-images.githubusercontent.com/62443350/111734276-184cb500-887a-11eb-8c94-3779dc335a48.png)
 ![softmax_pie](https://user-images.githubusercontent.com/62443350/111734294-21d61d00-887a-11eb-8789-2fb3e0c0b5b4.png)
 
+### MNIST Model
 Now a more complex example will be shown, the `MNIST model`. The first points to be noticed is the increase in the inference ratio in comparison to the previous pie chart. Since we are now analyzing a more complex model that contains 8 operations, it is expected that the time needed to compute the final results should be longer. Also, the deviation between python and USB total inference times are now shown to be smaller. It is supposed that the time it takes from the arrival of the last URB transfer and python finalizing the deployment's execution is somewhat constant. Therefore, more complex models should show less of a deviation between python and USB inferences as this constant offset is proportionally smaller when increasing the total time of deployment. The inverse case is also seen on simpler models.
 
 ![MNIST](https://user-images.githubusercontent.com/62443350/111735404-416e4500-887c-11eb-8ce6-30a4e613b871.png)
 ![maxpool_pie](https://user-images.githubusercontent.com/62443350/111735423-4cc17080-887c-11eb-90ec-1aaa21c9a7f4.png)
 
+### Mobilenet Model
 Next, the `Mobilenet model` will be shown below. This is the heaviest of our tested models and therefore already shows a drastic increase in its inference ration in comparison to the `MNIST model`. Also, the python and USB total times are shown to be even closer in values. Both occurrences confirm our beliefs stated before.
 
 ![mobilenet](https://user-images.githubusercontent.com/62443350/111736225-b4c48680-887d-11eb-8200-a866c2ed7c6f.png)
 ![mobilenet_pie](https://user-images.githubusercontent.com/62443350/111736257-c4dc6600-887d-11eb-9a4f-20acc4279983.png)
 
+### Trends
 Coming up are now two graphs that show us trends in regards to these models and their increase in complexity.
 
 ![overview_trend](https://user-images.githubusercontent.com/62443350/111736745-b6db1500-887e-11eb-8f35-37004d0cd797.png)
