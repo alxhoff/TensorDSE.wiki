@@ -27,12 +27,7 @@ The first step taken was to create a way of splitting a `tflite model` into its 
 
 With use of the [flatbuffers compiler](https://google.github.io/flatbuffers/index.html#flatbuffers_overview), we are able to generate a group of python helper classes that are callable during runtime. They allow us to retrieve information regarding the model which we aim to obtain our single operation models from. With use of  `flatc --python schema.fbs <model>.tflite` the helper classes are placed within a folder called tflite and can be called at runtime if imported correctly.
 
-The main purpose of `convert.py` located at `benchmarking/usb_analysis/` is to receive as an input a tflite model and through the already generated python helper classes from `flatc`, split this model into single layer/operation sub-models. After the helper methods are imported, the script will go through all Operations within the model and call onto their respective processing functions that will in effect recreate this operation and convert it into a single tflite model. 
-
-Afterwards it will directly compile all recreated single models onto the `edgetpu_compiler`, whose default location will be a docker with a debian image by the name of `debian-docker` (surprise!), then finally copy them back to the designated folder at `models/compiled`.
-
-Finally it will deploy these newly converted models both to the `edge` and `cpu` and store their results at `results/edge` and `results/cpu` respectively. At the end of the deployment, meaningful stats are retrieved from the results, such as their probability density function, mean, standard deviation, etc.
-
+The main purpose of `convert.py` located at `benchmarking/usb_analysis/` is to receive as an input a tflite model and through the already generated python helper classes from `flatc`, split this model into single layer/operation sub-models. 
 ```
     convert.py 
     -t or --target
@@ -44,6 +39,11 @@ Finally it will deploy these newly converted models both to the `edge` and `cpu`
         With count it is set the number of deployments done.
         default: 1
 ```
+After the helper methods are imported, the script will go through all Operations within the model and call onto their respective processing functions that will in effect recreate this operation and convert it into a single tflite model. 
+
+Afterwards it will directly compile all recreated single models onto the `edgetpu_compiler`, whose default location will be a docker with a debian image by the name of `debian-docker` (surprise!), then finally copy them back to the designated folder at `models/compiled`.
+
+Finally it will deploy these newly converted models both to the `edge` and `cpu` and store their results at `results/edge` and `results/cpu` respectively. At the end of the deployment, meaningful stats are retrieved from the results, such as their probability density function, mean, standard deviation, etc.
 
 ### USB Analysis
 
