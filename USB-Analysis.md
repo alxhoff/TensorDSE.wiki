@@ -174,7 +174,7 @@ It is known that the first inference on the USB Accelerator will always be slowe
 
 However, we can see here that when looking at the two `sessions` of the first graph, the second sessions shows a small decrease between its first and ongoing inferences. On the other hand, when we look at a mapped model that has only the last 10 operations mapped to the TPU, as done in the second graph, we observe a major decrease between the first and ongoing inferences. 
 
-This shows us that subsequent mapped operations will operate slower in comparison to mapping the same number of operations to a single edge custom op instead of spreading them out along two or several custom ops.
+This shows us that subsequent mapped operations will operate slower in comparison to when mapped on their own. It is supposed that this happens because of the conflicting memory allocation that occurs when having sequential custom ops deployed.
 
 
 ![mobilenet_0-9_21-30](https://user-images.githubusercontent.com/62443350/111737346-c018b180-887f-11eb-8c24-b058546dee84.png)
