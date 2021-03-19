@@ -20,16 +20,16 @@ Located at benchmarking/usb_analysis
 
 ## Purpose
 Within the broader context of the Project, we are searching for the optimal mapping/path to distribute the inference of a ML model across heterogeneous devices. This work had two main objectives: 
-- To split a input tflite model into single operation models, compile and deploy them onto Google's Coral Edge TPU.
+- To split a input tflite model into single operation models, compile and deploy them onto Google's Coral Edge TPU and the CPU.
 - To obtain more precise results regarding a model's inference by analyzing the USB traffic that occurs during its deployment onto Google's Coral Edge TPU.
 
 ## Implementation
 ### Model Splitting
-The first step taken was to create a way of splitting a `tflite model` into its individual operations. Such that each operation is recreated as a single model/layer that contains the input and output tensors corresponding to its position in the original model. This is meaningful on its own when our purpose is to benchmark Google's USB Accelerator, however is also useful to observe the behavior of different operations when deployed to the Coral Edge TPU.
+The first step taken was to create a way of splitting a `tflite model` into its individual operations. Such that each operation is recreated as a single model/layer that contains the input and output tensors corresponding to its position in the original model.
 
-With use of the [flatbuffers compiler](https://google.github.io/flatbuffers/index.html#flatbuffers_overview), we are able to generate a group of python helper classes that are callable during runtime. They allow us to retrieve information regarding the model which we aim to obtain our single operation models from. With use of  `flatc --python schema.fbs <model>.tflite` the helper classes are placed within a folder called tflite and can be called at runtime if imported correctly.
+With use of the [flatbuffers compiler](https://google.github.io/flatbuffers/index.html#flatbuffers_overview), we are able to generate a group of python helper classes that are callable during runtime. They allow us to retrieve information regarding the model which we wish to obtain our single operation models from. With use of  `flatc --python schema.fbs <model>.tflite` the helper classes are placed within a folder called tflite and can be called at runtime if imported correctly.
 
-The main purpose of `convert.py` located at `benchmarking/usb_analysis/` is to receive as an input a tflite model and through the already generated python helper classes from `flatc`, split this model into single layer/operation sub-models. 
+The main purpose of `convert.py` located at `benchmarking/usb_analysis/` was to fulfill this objective. It receives as an input a tflite model and through the already generated python helper classes from `flatc`, splits this model into single layer/operation models. 
 ```
     convert.py 
     -t or --target
@@ -50,7 +50,7 @@ Finally it will deploy these newly converted models both to the `edge` and `cpu`
 At the end of the deployment, meaningful stats are retrieved from the results, such as their probability density function, mean, standard deviation, etc. The stat results will be located at `results/cpu` or `results/edge`, each corresponding to the respective hardware the model was deployed to, with the name `Analysis.csv`.
 
 ### USB Analysis
-Once the model splitting, compilation, deployment and statistical analysis was completed, the next step was to analyze the USB traffic through [wireshark](https://www.wireshark.org/). With use of the USB protocol standards it becomes possible to reach a more granular understanding of the deployment process by evaluating URB transfers as models are deployed.
+Once the model splitting, compilation, deployment and statistical analysis was completed, the next step was to analyze the USB traffic through [wireshark](https://www.wireshark.org/). However, a working understanding of the USB protocol standards is needed to obtain the necessary results.
 
 #### USB Protocol
 ![USBprotocol](https://user-images.githubusercontent.com/62443350/111724940-6952ae00-8866-11eb-9e4e-b402db72563b.png)
