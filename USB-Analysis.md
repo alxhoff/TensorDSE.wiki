@@ -50,11 +50,11 @@ Finally it will deploy these newly converted models both to the `edge` and `cpu`
 At the end of the deployment, meaningful stats are retrieved from the results, such as their probability density function, mean, standard deviation, etc. The stat results will be located at `results/cpu` or `results/edge`, each corresponding to the respective hardware the model was deployed to, with the name `Analysis.csv`.
 
 ### USB Analysis
-Once the model splitting, compilation, deployment and statistical analysis was completed, the next step was to analyze the USB traffic through [wireshark](https://www.wireshark.org/). With use of the USB protocol standards it becomes possible to reach a more granular understanding of the deployment process by evaluating URB transfer captures as models are deployed.
+Once the model splitting, compilation, deployment and statistical analysis was completed, the next step was to analyze the USB traffic through [wireshark](https://www.wireshark.org/). With use of the USB protocol standards it becomes possible to reach a more granular understanding of the deployment process by evaluating URB transfers as models are deployed.
 
 #### USB Protocol
+![USBprotocol](https://user-images.githubusercontent.com/62443350/111724940-6952ae00-8866-11eb-9e4e-b402db72563b.png)
+
+
 The patterns in which URB transfers take place can be seen below:
 ![usbpackets](https://user-images.githubusercontent.com/62443350/111724259-3a880800-8865-11eb-9239-ffd56102d1da.png)
-
-Having understood the patterns in which URB transfers take place during deployment
-
