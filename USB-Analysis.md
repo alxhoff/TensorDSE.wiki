@@ -31,7 +31,7 @@ With use of the [flatbuffers compiler](https://google.github.io/flatbuffers/inde
 
 The main purpose of `convert.py` located at `benchmarking/usb_analysis/` was to fulfill this objective. It receives as an input a tflite model and through the already generated python helper classes from `flatc`, splits this model into single layer/operation models. 
 ```
-    convert.py 
+    convert.py [ -t <target> ][ -c <count> ]
     -t or --target
         Target input tflite model to be processed and splitted.
         default: models/source/MNIST.tflite
