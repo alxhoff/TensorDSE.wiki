@@ -21,7 +21,7 @@ Located at benchmarking/usb_analysis
 ## Introduction
 Within the broader context of the Project, we are searching for the optimal mapping/path to distribute the inference of a ML model across heterogeneous devices. This work had two main objectives: 
 - To split a input tflite model into single operation models, compile and deploy them onto Google's Coral Edge TPU.
-- To obtain more precise results regarding a model's inference by analyzing the USB traffic that occurs during its deployment on Google's coral edge.
+- To obtain more precise results regarding a model's inference by analyzing the USB traffic that occurs during its deployment onto Google's Coral Edge TPU.
 
 ## Implementation
 ### Model Splitting
@@ -43,9 +43,11 @@ The main purpose of `convert.py` located at `benchmarking/usb_analysis/` is to r
 ```
 After the helper methods are imported, the script will go through all Operations within the model and call onto their respective processing functions that will in effect recreate this operation and convert it into a single tflite model. 
 
-Afterwards it will directly compile all recreated single models onto the `edgetpu_compiler`, whose default location will be a docker with a debian image by the name of `debian-docker` (surprise!), then finally copy them back to the designated folder at `models/compiled`.
+Afterwards it will directly compile all recreated single models onto the `edgetpu_compiler`, whose default location will be a docker with a debian image by the name of `debian-docker` (yes, very creative), then finally copy them back to the designated folder at `models/compiled`.
 
-Finally it will deploy these newly converted models both to the `edge` and `cpu` and store their results at `results/edge` and `results/cpu` respectively. At the end of the deployment, meaningful stats are retrieved from the results, such as their probability density function, mean, standard deviation, etc. The stat results will be located at `results/cpu` or `results/edge`, each corresponding to the respective hardware the model was deployed to.
+Finally it will deploy these newly converted models both to the `edge` and `cpu` and store their results at `results/edge` and `results/cpu` respectively. The name of the file with the inference results will be `Results.csv` and will be placed within a folder named after the model that has been deployed.
+
+At the end of the deployment, meaningful stats are retrieved from the results, such as their probability density function, mean, standard deviation, etc. The stat results will be located at `results/cpu` or `results/edge`, each corresponding to the respective hardware the model was deployed to, with the name `Analysis.csv`.
 
 ### USB Analysis
 Once the model splitting, compilation, deployment and statistical analysis was completed, the next step was to go into the
