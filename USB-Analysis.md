@@ -101,3 +101,32 @@ Using [pyshark](http://kiminewt.github.io/pyshark/) we are able to call on metho
 
 The workflow of our test setup is illustrated below:
 ![USBworkflow](https://user-images.githubusercontent.com/62443350/111733143-85ab1680-8877-11eb-8011-d67f8db5e87f.png)
+
+The purpose of `shark.py` is to deploy the USB analysis test. It can work in different modes - Single, Group, Capture and Debug. Single mode is to run a test on a single model, whilst Group is used to run all models from within a folder specified as a command line argument. Capture and Debug are used only for debugging purposes.
+```
+    shark.py [ -m mode ][ -t <target> ][ -f folder ][ -c <count> ]
+    -m or --mode
+        Mode in which the script should run. Group, Single, Capture or Debug.
+        Group is supposed to be used to deploy a group of models in sequence.
+        Single deploys a single model a number of times passed by the '-c' flag.
+        Capture will begin capture directly without any filters or manager function,
+        useful for debugging, but needs that a separate script executes the deployment
+        of a model.
+        Debug will turn on the Debug flag and go directly to the usb analysis function,
+        to be useful should be done before a separate script gets runned by the user to
+        deploy a model onto the edgetpu. Use the deploy.py script.
+
+    -f or --folder
+        Should be used in conjunction with the 'Group' mode, where -f must be followed
+        by the path to a folder containing all models to be deployed.
+
+    -t or --target
+        Should be used in conjunction with the 'Single' mode, where -t must be followed
+        by the path to the model (target) that will be deployed.
+
+    -c or --count
+        Should be followed by the number of times one wishes to deploy the group of models
+        or the single target (Depends on mode).
+
+```
+In normal circumstances the script will eventually execute a function called `shark_single_manager` that creates two threads that are shown in the diagram above.
