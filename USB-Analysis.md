@@ -18,7 +18,7 @@ Located at benchmarking/usb_analysis
 └── utils.py           (Library)
 ```
 
-## Introduction
+## Purpose
 Within the broader context of the Project, we are searching for the optimal mapping/path to distribute the inference of a ML model across heterogeneous devices. This work had two main objectives: 
 - To split a input tflite model into single operation models, compile and deploy them onto Google's Coral Edge TPU.
 - To obtain more precise results regarding a model's inference by analyzing the USB traffic that occurs during its deployment onto Google's Coral Edge TPU.
@@ -52,6 +52,7 @@ At the end of the deployment, meaningful stats are retrieved from the results, s
 ### USB Analysis
 Once the model splitting, compilation, deployment and statistical analysis was completed, the next step was to analyze the USB traffic through [wireshark](https://www.wireshark.org/) and with help of the USB protocol standards reach a more granular understanding of the deployment process. 
 
+#### USB Protocol
 The patterns in which URB transfers take place can be seen below:
 ![usbpackets](https://user-images.githubusercontent.com/62443350/111724259-3a880800-8865-11eb-9239-ffd56102d1da.png)
 
