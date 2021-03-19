@@ -160,8 +160,22 @@ Next, the `Mobilenet model` will be shown below. This is the heaviest of our tes
 ![mobilenet_pie](https://user-images.githubusercontent.com/62443350/111736257-c4dc6600-887d-11eb-9a4f-20acc4279983.png)
 
 ### Trends
-Coming up are now two graphs that show us trends in regards to these models and their increase in complexity.
+Coming up are now two graphs that show us trends in regards to these models and their increase in complexity. These trends are:
+- Submission Times are constant or highly invariant to model complexity increase.
+- Initialization Times are linear to an increase in model complexity.
 
 ![overview_trend](https://user-images.githubusercontent.com/62443350/111736745-b6db1500-887e-11eb-8f35-37004d0cd797.png)
 ![overview](https://user-images.githubusercontent.com/62443350/111736928-fd307400-887e-11eb-950a-2a62ebd14a22.png)
 
+### Mapped Mobilenet Models
+Mapped
+
+![mobilenet_0-9_21-30](https://user-images.githubusercontent.com/62443350/111737346-c018b180-887f-11eb-8c24-b058546dee84.png)
+![mobilenet_21-30](https://user-images.githubusercontent.com/62443350/111737363-c6a72900-887f-11eb-86f7-b7068f5e9a16.png)
+
+## Conclusions
+- Single layer/less complex models show a larger deviation of total deployment time.
+- More Complex models show a significantly smaller deviation of total deployment time.
+- Submission Times are constant or highly invariant to model complexity increase.
+- Initialization Times are linear to an increase in model complexity.
+- Subsequent mapped operations perform slower.
