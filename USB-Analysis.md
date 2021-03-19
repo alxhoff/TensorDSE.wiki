@@ -74,8 +74,9 @@ Finally, the `Endpoint Descriptors` specify the type of URB Transfers that will 
 - Endpoints 1 and 2 send and receive `Bulk Transfers`, which are URB Transfers that send and receive data, as well as acknowledge their successful arrival.
 - Endpoint 3 sends and receives `Interrupt Transfers`, which are used by the Host to grab attention of the device and is used by the device to signal the end of a open communication session.
 
+#### URB (USB Request Block) Transfers
 
-
+Having establish the device's configuration and how URB transfers take place. The next step consisted of analyzing the USB traffic that takes place when deploying our models. Below we can see an example diagram of how URB transfers are organized when capturing them through wireshark.
 
 The patterns in which URB transfers take place can be seen below:
 ![usbpackets](https://user-images.githubusercontent.com/62443350/111724259-3a880800-8865-11eb-9239-ffd56102d1da.png)
