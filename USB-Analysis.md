@@ -55,6 +55,7 @@ Once the model splitting, compilation, deployment and statistical analysis was c
 #### USB Protocol
 ![USBprotocol](https://user-images.githubusercontent.com/62443350/111724940-6952ae00-8866-11eb-9e4e-b402db72563b.png)
 
+USB Devices are seen as USB Functions within the protocol, they are connected to the host/machine through a **bus** and a unique **address**. How Data is exchanged between the host and the device are through **pipes** that culminate, on the device's end, in **endpoints**. Endpoints are buffers where data is read and loaded onto. Each device within its one or many configurations will have several endpoints, numbered from 0 up and designated as in or out endpoints depending on if they are meant to receive or send data.
 
 The patterns in which URB transfers take place can be seen below:
 ![usbpackets](https://user-images.githubusercontent.com/62443350/111724259-3a880800-8865-11eb-9239-ffd56102d1da.png)
