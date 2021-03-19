@@ -94,7 +94,7 @@ The return of data from the tpu/device.
 As the model is deployed, the first event is the sending of an `Interrupt Transfer` from the host to the device. This signals the TPU that it needs its attention and will commence communication soon. Then, the already mentioned initialization phase will begin, where the host describes to the device what format of data will be sent to it and what output data it will expect. Following to that, the host will then send the necessary input data to the USB device. As transfers arrive onto Google's Coral Edge, it will acknowledge these packets back, as well as compute the results. Finally, the TPU will send its results back. When it has sent all data necessary, it will queue an Interrupt that will be eventually polled by the Host, which intends to signal the end of communication between both the Host and the device. However, in the meantime, where the host hasn't polled the device for interrupts yet, the device will send bulk transfers with empty data. This is showed by the light orange transfers at the end of diagram above.
 
 
-#### Experimental Setup
+#### USB Experimental Setup
 Since it is now possible to split models, compile them, deploy them and successfully understand their resulting USB traffic, the next task was to implement a robust test to obtain our wished results. 
 
 Using [pyshark](http://kiminewt.github.io/pyshark/) we are able to call on methods from python to listen onto the USB interface and read URB transfers as they come in and read the same fields available within Wireshark.
@@ -136,7 +136,12 @@ This filter is somewhat straight-forward. It checks the source and destination o
 This way we finally can compare the USB results to the python and cpu inference measurements.
 
 ## Results
-### Softmax Layer
-![sotfmax](https://user-images.githubusercontent.com/62443350/111734276-184cb500-887a-11eb-8c94-3779dc335a48.png)
+### Parameters
+- **Single Layer Models**: Softmax, Maxpool, Fully Connected, Fully Connected Relu, Reshape and Conv 2D.
+- **Complete Models**: MNIST and Mobilenet.
+- **Mapped Models**: Mobilenet00-03_08-11_16-19_24-27, Mobilenet00-07_16-23, Mobilenet00-07, Mobilenet00-09_21-30, Mobilenet04-07_12-15_20-23_28-30, Mobilenet08-15_23-30, Mobilenet08-15, Mobilenet08-22, Mobilenet10-20 and Mobilenet_21-30.
 
+### Softmax Layer
+Below there will be two graphs that illustrate one of the single-layer models final results. The main takeaways here are that the deviation between python inferences and USB total times are significant, as well as that the submission time plays a large role in the ratio of all sub-processes that compose the total USB timing. This is expected as such a small and simple model would have 
+![sotfmax](https://user-images.githubusercontent.com/62443350/111734276-184cb500-887a-11eb-8c94-3779dc335a48.png)
 ![softmax_pie](https://user-images.githubusercontent.com/62443350/111734294-21d61d00-887a-11eb-8789-2fb3e0c0b5b4.png)
