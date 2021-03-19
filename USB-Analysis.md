@@ -170,7 +170,7 @@ Coming up are now two graphs that show us trends in regards to these models and 
 ### Mapped Mobilenet Models
 Finally, below it will be illustrated a direct comparison of two  there is shown two `Mapped Mobilenet models`. The first graph shows a `Mobilenet model` where the first and last 10 operations were mapped onto the edge tpu, whilst the second graph has only the last 10 mapped onto Google's Coral Edge.
 
-It is known that the first inference on the USB Accelerator will always be slower than the subsequent inferences. This is so because the first deployment includes the loading of the input data onto memory. This can be seen on all previous graphs where not only the total time between the first and ongoing inferences decrease significantly, but also the submission time shows the greatest decrease between the first and ongoing deployments.
+It is known that the first inference on the USB Accelerator will always be slower than the subsequent inferences. This is so because the first deployment includes the loading of the input data onto memory. This can be seen on all previous graphs where not only the total time between the first and ongoing inferences decrease significantly, but also the submission times shows the greatest decrease between the first and ongoing deployments.
 
 However, we can see here that when looking at the two `sessions` of the first graph, the second sessions shows a small decrease between its first and ongoing inferences. On the other hand, when we look at a mapped model that has only the last 10 operations mapped to the TPU, as done in the second graph, we observe a major decrease between the first and ongoing inferences. 
 
