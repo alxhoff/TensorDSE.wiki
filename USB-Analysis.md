@@ -69,14 +69,20 @@ The `Configuration Descriptor` will specify information regarding the power stat
 
 The `Interface Descriptor` will specify information regarding the feature it implements as Interfaces are seen as a logical grouping of endpoints that perform a specific function of the device. Apart from that, it also exposes the number of endpoints under it. This number is shown by the `bNumEndpoints` field and that value will show how many `Endpoint Descriptors` are expected. In the case of the Coral Edge USB there are 6 endpoints. However, one can logically group the endpoints in 3 as for each buffer number there is a _in_ and _out_ endpoint pair for sending and reading data.
 
-Finally, the `Endpoint Descriptors` specify the type of URB Transfers that will be sent and received from their endpoints. They are:
+Finally, the `Endpoint Descriptors` specify the type of URB Transfers that will be sent and received from their endpoints. They are sectioned as the following:
 
 - Endpoints 1 and 2 send and receive `Bulk Transfers`, which are URB Transfers that send and receive data, as well as acknowledge their successful arrival.
 - Endpoint 3 sends and receives `Interrupt Transfers`, which are used by the Host to grab attention of the device and is used by the device to signal the end of a open communication session.
 
 #### URB (USB Request Block) Transfers
 
-Having establish the device's configuration and how URB transfers take place. The next step consisted of analyzing the USB traffic that takes place when deploying our models. Below we can see an example diagram of how URB transfers are organized when capturing them through wireshark.
+Having established the device's configuration and how URB transfers take place. The next step consisted of analyzing the USB traffic that takes place when deploying our models. Below we can see an example diagram of how URB transfers are organized when capturing them through wireshark.
 
 The patterns in which URB transfers take place can be seen below:
 ![usbpackets](https://user-images.githubusercontent.com/62443350/111724259-3a880800-8865-11eb-9239-ffd56102d1da.png)
+
+The 4 sections are:
+- Initialization Phase:
+Occurs during the creation of the interpreter object, necessary within Python to deploy a model onto the USB accelerator. Occurs only once independent of how many times a model will be deployed.
+- Host-Data Transfer:
+- 
