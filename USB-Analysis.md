@@ -43,7 +43,7 @@ After the helper methods are imported, the script will go through all Operations
 
 Afterwards it will directly compile all recreated single models onto the `edgetpu_compiler`, whose default location will be a docker with a debian image by the name of `debian-docker` (surprise!), then finally copy them back to the designated folder at `models/compiled`.
 
-Finally it will deploy these newly converted models both to the `edge` and `cpu` and store their results at `results/edge` and `results/cpu` respectively. At the end of the deployment, meaningful stats are retrieved from the results, such as their probability density function, mean, standard deviation, etc.
+Finally it will deploy these newly converted models both to the `edge` and `cpu` and store their results at `results/edge` and `results/cpu` respectively. At the end of the deployment, meaningful stats are retrieved from the results, such as their probability density function, mean, standard deviation, etc. The stat results will be located at `results/cpu` or `results/edge`, each corresponding to the respective hardware the model was deployed to.
 
 ### USB Analysis
 
