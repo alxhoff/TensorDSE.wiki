@@ -67,9 +67,13 @@ The `Device Descriptor` will specify general information about the device, but m
 
 The `Configuration Descriptor` will specify information regarding the power state of the device, the maximum consumption of energy and also the number of interfaces exposed by it. This number shown by the `bNumInterfaces` field tells us how many `Interfaces` the device has. In the case of the Coral Edge USB there is only on interface available. 
 
-The `Interface Descriptor` will specify information regarding the feature it implements as Interfaces are seen as a logical grouping of endpoints that perform a specific function of the device. Apart from that, it also exposes the number of endpoints under it. This number is shown by the `bNumEndpoints` field and that value will show how many `Endpoint Descriptors` are expected. In the case of the Coral Edge USB there are 6 endpoints. However, one can logically group the endpoints in 3 as for each buffer there is a _in_ and _out_ endpoint for sending and reading data.
+The `Interface Descriptor` will specify information regarding the feature it implements as Interfaces are seen as a logical grouping of endpoints that perform a specific function of the device. Apart from that, it also exposes the number of endpoints under it. This number is shown by the `bNumEndpoints` field and that value will show how many `Endpoint Descriptors` are expected. In the case of the Coral Edge USB there are 6 endpoints. However, one can logically group the endpoints in 3 as for each buffer number there is a _in_ and _out_ endpoint pair for sending and reading data.
 
-Finally, the `Endpoint Descriptors` specify the type of URB Transfers that will be sent and received from their endpoints.
+Finally, the `Endpoint Descriptors` specify the type of URB Transfers that will be sent and received from their endpoints. They are:
+
+- Endpoints 1 and 2 send and receive `Bulk Transfers`, which are URB Transfers that send and receive data, as well as acknowledge their successful arrival.
+- Endpoint 3 sends and receives `Interrupt Transfers`, which are used by the Host to grab attention of the device and is used by the device to signal the end of a open communication session.
+
 
 
 
