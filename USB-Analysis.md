@@ -19,7 +19,9 @@ Located at benchmarking/usb_analysis
 ```
 
 ## Introduction
-Within the broader context of the Project, we are searching for the optimal mapping/path to distribute the inference of a ML model across heterogeneous devices. This work aimed to better a model's inference measurements by analyzing the USB traffic that occurs during said deployment on Google's coral edge.
+Within the broader context of the Project, we are searching for the optimal mapping/path to distribute the inference of a ML model across heterogeneous devices. This work had two main objectives: 
+- To split a input tflite model into single operation models, compile and deploy them onto Google's Coral Edge TPU.
+- To obtain more precise results regarding a model's inference by analyzing the USB traffic that occurs during its deployment on Google's coral edge.
 
 ## Implementation
 ### Model Splitting
@@ -46,4 +48,5 @@ Afterwards it will directly compile all recreated single models onto the `edgetp
 Finally it will deploy these newly converted models both to the `edge` and `cpu` and store their results at `results/edge` and `results/cpu` respectively. At the end of the deployment, meaningful stats are retrieved from the results, such as their probability density function, mean, standard deviation, etc. The stat results will be located at `results/cpu` or `results/edge`, each corresponding to the respective hardware the model was deployed to.
 
 ### USB Analysis
+Once the model splitting, compilation, deployment and statistical analysis was completed, the next step was to go into the
 
