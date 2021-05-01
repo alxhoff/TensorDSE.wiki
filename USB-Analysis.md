@@ -1,22 +1,4 @@
 # Benchmarking Google's Coral Edge TPU - USB Analysis
-## Project Structure
-```
-Located at benchmarking/usb_analysis
-
-├── analyze.py         (Executable)
-├── cmpile.py          (Executable)
-├── convert.py         (Executable)
-├── deploy.py          (Executable)
-├── docker.py          (Library)
-├── models/            (Directory - Contains sub-folders with different models)
-├── parse.py           (Not Implemented Fully - JSON Alternative to Python Helper Methods)
-├── plot.py            (Executable)
-├── results/           (Directory - Contains sub-folders with results from different stages)
-├── schema/            (Directory - Contains schema.fbs)
-├── shark.py           (Executable)
-├── tflite/             (Directory - Contains schema generated python helper methods)
-└── utils.py           (Library)
-```
 
 ## Purpose
 Within the broader context of the Project, we are searching for the optimal mapping/path to distribute the inference of a ML model across heterogeneous devices. This work had within this scope, two main objectives that follow the line of benchmarking Google's Coral Edge: 
