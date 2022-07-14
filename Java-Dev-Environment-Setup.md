@@ -16,10 +16,10 @@ To use Gradle, one must import the project as a Gradle project when importing in
 
 `file->import->Gradle->Existing Gradle Project`
 
-select the [`Opt4J DSE->TensorDSE`](https://github.com/alxhoff/TensorDSE/tree/master/Opt4J%20DSE/TensorDSE) folder and then `Open`.
+select the [`Mapping DSE->TensorDSE`](https://github.com/alxhoff/TensorDSE/tree/master/Mapping%20DSE/TensorDSE) folder and then `Open`.
 
 Click `Finish` on import wizard and the project should then be imported and ready to go.
 
 ## Building
 
-After importing one must run `gradle init` build task. In the bottom `Gradle Tasks` window one should be able to see `Opt4J DSE->build setup->init`, double clicking this will run the `gradle init` build task. After this right clicking on the `Opt4J DSE` folder and selecting `Run Default Gradle Tasks` one should be able to build the `Opt4J DSE` project.
+Right clicking on the `TensorDSE` folder and selecting `Run Default Gradle Tasks` one should be able to build the `Tensor DSE` project.
