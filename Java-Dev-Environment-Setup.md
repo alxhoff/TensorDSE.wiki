@@ -4,7 +4,7 @@ For development the Eclipse Java IDE is being used, available from the AURs as `
 
 # Build Tool
 
-[Gradle](https://gradle.org/) is the build tool that is being used for the Opt4J DSE.
+[Gradle](https://gradle.org/) is the build tool that is being used for the Opt4J/OpenDSE DSE.
 
 # IDE Integration
 
