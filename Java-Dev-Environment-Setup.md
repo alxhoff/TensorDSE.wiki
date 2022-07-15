@@ -22,4 +22,3 @@ Click `Finish` on import wizard and the project should then be imported and read
 
 ## Building
 
-Right clicking on the `TensorDSE` folder and selecting `Run Default Gradle Tasks` one should be able to build the `Tensor DSE` project.
