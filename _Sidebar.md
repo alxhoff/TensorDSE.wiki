@@ -1,6 +1,6 @@
 1. [Opt4J Mapping DSE](Opt4J-Mapping-DSE)
    - [Java Dev Environment Setup](Java-Dev-Environment-Setup)
    - [Ines' Notes](Ines'-Notes)
-2. [USB Analysis](USB-Analysis)
+2. [Coral USB Communication Benchmarking](Coral-USB-Communication-Benchmarking)
 3. [Inference Operation Benchmarking](Inference-Operation-Benchmarking)
 4. [Splitting and Recompiling Models Containing Multiple Non Sequential Coral TPU Operations](Splitting-and-Recompiling-Models-Containing-Multiple-Non-Sequential-Coral-TPU-Operations)
