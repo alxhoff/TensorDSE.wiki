@@ -2,5 +2,5 @@
    - [Java Dev Environment Setup](Java-Dev-Environment-Setup)
    - [Ines' Notes](Ines'-Notes)
 2. [USB Analysis](USB-Analysis)
-3. [Inference Operation Benchmarking](Benchmarking)
+3. [Inference Operation Benchmarking](Inference-Operation-Benchmarking)
 4. [Splitting and Recompiling Models Containing Multiple Non Sequential Coral TPU Operations](Splitting-and-Recompiling-Models-Containing-Multiple-Non-Sequential-Coral-TPU-Operations)
