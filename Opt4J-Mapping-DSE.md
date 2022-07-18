@@ -28,7 +28,7 @@ The original code from Ines can be found in the folder [InesDSE](https://github.
 
 Examples can be found in the scripts from Ines [tests_mobilenet.sh](https://github.com/alxhoff/TensorDSE/blob/master/Mapping%20DSE/InesDSE/tests_mobilenet.sh) and [testsh_example_model.sh](https://github.com/alxhoff/TensorDSE/blob/master/Mapping%20DSE/InesDSE/testsh_example_model.sh).
 
-`gradle6 run -Dexec.args=$MODEL_SUMMARY_CSV $COST_FILE $RESULTS_FILE $GEN_COUNT $POPULATION_SIZE $PARENTS_PER_GENERATION $OFFSPRING_PER_GENERATION $CROSS_RATE`
+`gradle6 run -Dexec.args=$MODEL_SUMMARY_CSV $COST_FILES_FOLDER $RESULTS_FILE $GEN_COUNT $POPULATION_SIZE $PARENTS_PER_GENERATION $OFFSPRING_PER_GENERATION $CROSS_RATE`
 
 # Overhauled DSE Code
 
