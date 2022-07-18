@@ -24,7 +24,7 @@ The original code from Ines can be found in the folder [InesDSE](https://github.
 ## Running
 `gradle6 run`
 
-## Arguments
+### Arguments
 
 Examples can be found in the scripts from Ines [tests_mobilenet.sh](https://github.com/alxhoff/TensorDSE/blob/master/Mapping%20DSE/InesDSE/tests_mobilenet.sh) and [testsh_example_model.sh](https://github.com/alxhoff/TensorDSE/blob/master/Mapping%20DSE/InesDSE/testsh_example_model.sh).
 
