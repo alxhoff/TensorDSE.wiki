@@ -47,8 +47,16 @@ These works have been developed and a complete flow is in the process of being c
 
 ### Coral TPU USB Communication Benchmarking (Daniel](https://github.com/duclos-cavalcanti))
 
+Found [here](https://github.com/alxhoff/TensorDSE/tree/master/Coral%20USB%20Benchmarking).
+
 ### Inference Model Operation Benchmarking (Daniel](https://github.com/duclos-cavalcanti))
+
+Found [here](https://github.com/alxhoff/TensorDSE/tree/master/Inference%20Operation%20Benchmarking).
 
 ### Splitting, Compilation and Re-Combination  of Inference Graphs Containing Multiple Non-Sequential Coral TPU Operations ([Ala](https://github.com/starkaf))
 
+Found [here](https://github.com/alxhoff/TensorDSE/tree/master/Coral%20TPU%20Graph%20Splitting).
+
 ### OpenDSE Mapping ([Alex](https://github.com/alxhoff))
+
+Found [here](https://github.com/alxhoff/TensorDSE/tree/master/Mapping%20DSE).
