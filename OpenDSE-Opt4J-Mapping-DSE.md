@@ -5,6 +5,7 @@ When mapping a Neural Network (NN) onto a heterogeneous device, ie. a device wit
 # Optimization Frameworks
 
 [Opt4J](https://github.com/SDARG/opt4j)
+
 [OpenDSE](https://github.com/SDARG/opendse)
 
 # Original Proof of Concept Thesis by [Ines Ben Hmidda](https://github.com/Inesbenhmida)
