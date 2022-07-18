@@ -42,3 +42,13 @@ For a complete implementation of the work proposed in the original thesis there 
 - Models containing Coral TPU operations must be able to be deployed, according to a generated mapping, to execute specific inference operations on the target execution unit, either the CPU, GPU or TPU.
 
 These works have been developed and a complete flow is in the process of being completed.
+
+## Current Functional Blocks
+
+### Coral TPU USB Communication Benchmarking (Daniel](https://github.com/duclos-cavalcanti))
+
+### Inference Model Operation Benchmarking (Daniel](https://github.com/duclos-cavalcanti))
+
+### Splitting, Compilation and Re-Combination  of Inference Graphs Containing Multiple Non-Sequential Coral TPU Operations ([Ala](https://github.com/starkaf))
+
+### OpenDSE Mapping ([Alex](https://github.com/alxhoff))
