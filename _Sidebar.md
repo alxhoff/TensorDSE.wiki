@@ -3,3 +3,4 @@
    - [Ines' Notes](Ines'-Notes)
 2. [USB Analysis](USB-Analysis)
 3. [Benchmarking](Benchmarking)
+4. [Splitting and Recompiling Models Containing Multiple Non Sequential Coral TPU Operations](Splitting-and-Recompiling-Models-Containing-Multiple-Non-Sequential-Coral-TPU-Operations)
