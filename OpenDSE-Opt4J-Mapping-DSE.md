@@ -8,6 +8,24 @@ When mapping a Neural Network (NN) onto a heterogeneous device, ie. a device wit
 
 [OpenDSE](https://github.com/SDARG/opendse)
 
+# Running The Code
+
+The code is built to be built using Java11 and Gradle6, from the AUR packages `extra/jdk-openjdk` and `aur/gradle6`.
+
+## Building
+
+From within the [TensorDSE folder](https://github.com/alxhoff/TensorDSE/tree/master/Mapping%20DSE/TensorDSE) execute `gradle6 run` to build and then run the code, to only build run `gradle6 build`.
+
+## Running
+
+The code is run as mentioned above using `gradle6 run` but one will need to pass the required command line arguments to the code. 
+
+For example
+
+`gradle6 run --args="--crossover 0.5 --populationsize 200 --parentspergeneration 80 --generations 300 --modelsummary this/is/a/model/summary/location"`
+
+### Arguments
+
 # Original Proof of Concept Thesis by [Ines Ben Hmidda](https://github.com/Inesbenhmida)
 
 [Thesis Report](thesis_report_inesbenhmida.pdf)
