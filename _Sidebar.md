@@ -1,4 +1,4 @@
-1. [Opt4J Mapping DSE](Opt4J-Mapping-DSE)
+1. [OpenDSE Opt4J Mapping DSE](OpenDSE-Opt4J-Mapping-DSE)
    - [Java Dev Environment Setup](Java-Dev-Environment-Setup)
    - [Ines' Notes](Ines'-Notes)
 2. [Coral USB Communication Benchmarking](Coral-USB-Communication-Benchmarking)
