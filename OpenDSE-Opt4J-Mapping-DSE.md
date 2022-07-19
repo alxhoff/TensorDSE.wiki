@@ -22,7 +22,7 @@ The code is run as mentioned above using `gradle6 run` but one will need to pass
 
 For example
 
-`gradle6 run --args="--crossover 0.5 --populationsize 200 --parentspergeneration 80 --offspringspergeneration 50 --generations 300 --modelsummary this/is/a/model/summary/location --resultsfile outputfilename.csv"`
+`gradle6 run --args="--crossover 0.5 --populationsize 200 --parentspergeneration 80 --offspringspergeneration 50 --generations 300 --modelsummary this/is/a/model/summary/location --costdirectory this/is/the/cost/directory --resultsfile outputfilename.csv"`
 
 ### Arguments
 
