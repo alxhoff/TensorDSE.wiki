@@ -8,6 +8,22 @@ From the `Mapping DSE` folder run `gradle6 wrapper` to create the wrapper binary
 
 # IDE Integration
 
+## VS Code
+
+Please note [this](https://wiki.archlinux.org/title/Visual_Studio_Code#Extensions_support) if installing from the AURs. One will also need to install `aur/code-marketplace`.
+
+### Java Extension Pack
+
+Click the Extensions view on the left hand side or press `Ctrl+Shift+X`. Search for and install `Extensions Pack for Java` and `Gradle Tasks`.
+
+### Opening Project
+
+Firstly open the [`Mapping DSE`](https://github.com/alxhoff/TensorDSE/tree/master/Mapping%20DSE) folder from `File->Open Folder`.
+
+### Building project
+
+On the left select the `Gradle` Elephant, then navigate to 
+
 ## Eclipse IDE
 
 For development in the Eclipse Java IDE is being used, available from the AURs as `aur/eclipse-java`.
@@ -29,20 +45,3 @@ Click `Finish` on import wizard and the project should then be imported and read
 ### Building
 
 Use the `Gradle Tasks` menu
-
-## VS Code
-
-Please note [this](https://wiki.archlinux.org/title/Visual_Studio_Code#Extensions_support) if installing from the AURs. One will also need to install `aur/code-marketplace`.
-
-### Java Extension Pack
-
-Click the Extensions view on the left hand side or press `Ctrl+Shift+X`. Search for and install `Extensions Pack for Java` and `Gradle Tasks`.
-
-### Opening Project
-
-Firstly open the [`Mapping DSE`](https://github.com/alxhoff/TensorDSE/tree/master/Mapping%20DSE) folder from `File->Open Folder`.
-
-### Building project
-
-On the left select the `Gradle` Elephant, then navigate to 
-
