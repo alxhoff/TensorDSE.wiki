@@ -22,7 +22,11 @@ Firstly open the [`Mapping DSE`](https://github.com/alxhoff/TensorDSE/tree/maste
 
 ### Building project
 
-On the left select the `Gradle` Elephant, then navigate to 
+On the left select the `Gradle` Elephant, then navigate to `TensorDSE->build->build`.
+
+### Debugging
+
+Click `Debug Java` in the top right corner from the little drop down menu.
 
 ## Eclipse IDE
 
