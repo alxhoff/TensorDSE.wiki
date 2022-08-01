@@ -16,7 +16,7 @@ Runs inference on a model passing in random inputs and generates times, memory c
 
 ## Data Analysis
 
-### Ines
+### Original (Ines)
 
 _The original scripts from Ines can be found in [`Coral USB Benchmarking/Ines Original`](https://github.com/alxhoff/TensorDSE/tree/master/Coral%20USB%20Benchmarking/Ines%20Original). The original documentation is below._
 
