@@ -20,7 +20,7 @@ Runs inference on a model passing in random inputs and generates times, memory c
 
 _The original scripts from Ines can be found in [`Coral USB Benchmarking/Ines Original`](https://github.com/alxhoff/TensorDSE/tree/master/Coral%20USB%20Benchmarking/Ines%20Original). The original documentation is below._
 
-Inside the `data_fitting` branch are some scripts for doing both data presentation as well as scripts to analyze the results.
+There are some scripts for doing both data presentation as well as scripts to analyze the results.
 
 Namely:
 * `type_impact.py` shows the performance impact of different input data types
