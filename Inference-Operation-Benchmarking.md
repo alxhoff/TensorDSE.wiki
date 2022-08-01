@@ -18,15 +18,12 @@ Runs inference on a model passing in random inputs and generates times, memory c
 
 ### Ines
 
-The original scripts from Ines can be found in [`Coral USB Benchmarking/Ines Original`](https://github.com/alxhoff/TensorDSE/tree/master/Coral%20USB%20Benchmarking/Ines%20Original). The original documentation is below.
+_The original scripts from Ines can be found in [`Coral USB Benchmarking/Ines Original`](https://github.com/alxhoff/TensorDSE/tree/master/Coral%20USB%20Benchmarking/Ines%20Original). The original documentation is below._
 
-Inside the `data_fitting` branch are some scripts for doing both data presentation as well as scripts to analyze the results. 
+Inside the `data_fitting` branch are some scripts for doing both data presentation as well as scripts to analyze the results.
 
 Namely:
-- `type_impact.py` shows the performance impact of different input data types
-- `bar_graphs.py` generates the figures from the original thesis
-- `data_analysis.py` script that performs linear regression to generate the linear cost functions from the thesis
-- `fit_to_surface.py` original attempt to create higher order cost functions (this will be key going forward!)
-
-## Improvements
-- Get more accurate models for communication overhead. Coral might offer some functionalities for doing this now or maybe the USB Linux subsystem can be leveraged to get accurate timing from the kernel.
+* `type_impact.py` shows the performance impact of different input data types
+* `bar_graphs.py` generates the figures from the original thesis
+* `data_analysis.py` script that performs linear regression to generate the linear cost functions from the thesis
+* `fit_to_surface.py` original attempt to create higher order cost functions (this will be key going forward!)
