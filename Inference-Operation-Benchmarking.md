@@ -6,7 +6,7 @@
 To make it work with the Coral (at the time, maybe still not the case) a modification to the `benchmark_tflite_model.cc` is required. The modification makes the execution of the custom operations which house Coral compiled models to be executed using the TFlite interpreter. We want to modify the benchmarking code to also include these custom operations and as such we can take a similar approach to modifying TFlite to support these operations during normal execution. The file that needs to be modified can be found in the benchmarking folder. Note that these modifications are rough and have not been compiled/tested as it is not the original. Information from the Coral pages can be found [here](https://coral.ai/docs/edgetpu/tflite-cpp/#run-an-inference), this details how to use the Coral TPU to execute these custom instructions. The `edgetpu.h` must be included to give access to the API of the closed source Coral libraries. Some modifications to the Basil build config of the benchmarking tool might be required. 
 
 ### Purpose
-Runs inference on a model passing in random inputs and generates times, memory consumption and flops for each operation. Does not do TPU models on a layer-bt-layer basis as the TPU model is compiler into one custom operations. This is why in the original work the TPU was benchmarked using models consisting of single layers.
+Runs inference on a model passing in random inputs and generates times, memory consumption and FLOPS for each operation. Does not do TPU models on a layer-by-layer basis as the TPU model is compiled into one custom operations. This is why in the original work the TPU was benchmarked using models consisting of single layers.
 
 ## Workflow
 
