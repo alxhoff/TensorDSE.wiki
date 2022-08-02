@@ -26,6 +26,8 @@ At the end of the deployment, meaningful stats are retrieved from the results, s
 
 ## Original (Ines)
 
+_The original scripts from Ines can be found in [`Coral USB Benchmarking/Ines Original`](https://github.com/alxhoff/TensorDSE/tree/master/Coral%20USB%20Benchmarking/Ines%20Original). The original documentation is below._
+
 ### Modifications
 To make it work with the Coral (at the time, maybe still not the case) a modification to the `benchmark_tflite_model.cc` is required. The modification makes the execution of the custom operations which house Coral compiled models to be executed using the TFlite interpreter. We want to modify the benchmarking code to also include these custom operations and as such we can take a similar approach to modifying TFlite to support these operations during normal execution. The file that needs to be modified can be found in the benchmarking folder. Note that these modifications are rough and have not been compiled/tested as it is not the original. Information from the Coral pages can be found [here](https://coral.ai/docs/edgetpu/tflite-cpp/#run-an-inference), this details how to use the Coral TPU to execute these custom instructions. The `edgetpu.h` must be included to give access to the API of the closed source Coral libraries. Some modifications to the Basil build config of the benchmarking tool might be required. 
 
@@ -41,8 +43,6 @@ Runs inference on a model passing in random inputs and generates times, memory c
 # Data Analysis
 
 ## Original (Ines)
-
-_The original scripts from Ines can be found in [`Coral USB Benchmarking/Ines Original`](https://github.com/alxhoff/TensorDSE/tree/master/Coral%20USB%20Benchmarking/Ines%20Original). The original documentation is below._
 
 There are some scripts for doing both data presentation as well as scripts to analyze the results.
 
