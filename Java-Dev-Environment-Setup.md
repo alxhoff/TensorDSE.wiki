@@ -36,7 +36,7 @@ The [build.gradle](https://github.com/alxhoff/TensorDSE/blob/master/Opt4J%20DSE/
 
 ### Importing Project
 
-To use Gradle, one must import the project as a Gradle project when importing into Eclipse. 
+To use Gradle, one must import the project as a Gradle project when importing into Eclipse.
 
 `file->import->Gradle->Existing Gradle Project`
 
@@ -49,3 +49,31 @@ Click `Finish` on import wizard and the project should then be imported and read
 ### Building
 
 Use the `Gradle Tasks` menu
+
+## (Neo)vim
+
+### Dependencies
+```sh
+# editor, java and build system
+sudo pacman -S nvim gradle jdk-openjdk
+```
+
+```sh
+# java eclipse language server (AuR)
+paru -S jdtls
+```
+
+### Configuration
+
+1. Add `java` to your [treesitter](https://github.com/nvim-treesitter/nvim-treesitter) configuration.
+2. Add `java lsp` to your [nvim-lsp](https://github.com/neovim/nvim-lspconfig) configuration.
+
+### Debugger
+A bit confusing because java is so painful, but it is what it is.
+```sh
+# needed to build java-debug binary
+sudo pacman -S maven
+
+TODO, lots of steps, will document later
+
+```
