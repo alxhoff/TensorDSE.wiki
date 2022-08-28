@@ -25,7 +25,7 @@ make
 make run
 ```
 
-3. Run the application:
+3. Debug the application:
 ```bash
 make run DEBUG=1
 ```
