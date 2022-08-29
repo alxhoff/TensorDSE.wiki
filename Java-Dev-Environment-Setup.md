@@ -52,10 +52,10 @@ Use the `Gradle Tasks` menu
 
 ## (Neo)vim
 
-### Dependencies
+### Dependencies and Installation
 ```sh
 # editor, java and build system
-sudo pacman -S nvim gradle jdk-openjdk
+sudo pacman -S neovim gradle jdk-openjdk
 ```
 
 ```sh
@@ -63,17 +63,118 @@ sudo pacman -S nvim gradle jdk-openjdk
 paru -S jdtls
 ```
 
-### Configuration
-
-1. Add `java` to your [treesitter](https://github.com/nvim-treesitter/nvim-treesitter) configuration.
-2. Add `java lsp` to your [nvim-lsp](https://github.com/neovim/nvim-lspconfig) configuration.
-
-### Debugger
+#### Debugger
 A bit confusing because java is so painful, but it is what it is.
 ```sh
 # needed to build java-debug binary
-sudo pacman -S maven
+sudo pacman -S maven npm
+mkdir ~/Programs && cd ~/Programs
+git clone https://github.com/microsoft/java-debug           # ew
+cd java-debug
+./mvnw clean install
+cd ~/Programs
+git clone https://github.com/microsoft/vscode-java-test.git # ew
+npm install && npm run build-plugin
+```
 
-TODO, lots of steps, will document later
+### Configuration
+
+0. Plugins
+
+Exemplified using [packer.nvim](https://github.com/wbthomason/packer.nvim)
+```lua
+-- treesitter
+use { "nvim-treesitter/nvim-treesitter",
+      config = function() require('plugins.treesitter') end,
+      run = ":TSUpdate", }
+
+-- debugger
+use { "mfussenegger/nvim-dap",
+      config = function() require('plugins.debugger') end,
+  }
+
+-- java specific lsp and debugger integration
+use { "mfussenegger/nvim-jdtls", requires = {"mfussenegger/nvim-dap"} }
 
 ```
+
+1. Add `java` to your [treesitter](https://github.com/nvim-treesitter/nvim-treesitter) configuration.
+```lua
+require('nvim-treesitter.configs').setup({
+	highlight = {
+        enable = true,
+        additional_vim_regex_highlighting = false
+    },
+	ensure_installed = {
+    "c",
+    .
+    .
+    .
+    "java", --  just append it to the list
+	}
+})
+
+```
+2. `java lsp` and debugging configuration.
+```lua
+-- sudo pacman -S gradle jdk-openjdk maven npm
+-- paru -S jdtls
+-- git clone https://github.com/microsoft/java-debug
+-- ./mvnw clean install
+-- git clone https://github.com/microsoft/vscode-java-test.git
+-- npm install && npm run build-plugin
+
+local home = os.getenv('HOME')
+local root_markers = {'gradlew', '.git'}
+local root_dir = require('jdtls.setup').find_root(root_markers)
+
+local jar           = vim.fn.glob("/usr/share/java/jdtls/plugins/org.eclipse.equinox.launcher_*.jar")
+local jdtls_config  = '/usr/share/java/jdtls/config_linux'
+local bundles       = {
+        vim.fn.glob(home .. "/Programs/java-debug/com.microsoft.java.debug.plugin/target/com.microsoft.java.debug.plugin-*.jar"),
+        vim.fn.glob(home .. "/Programs/vscode-java-test/java-extension/com.microsoft.java.test.plugin/target/*.jar"),
+        vim.fn.glob(home .. "/Programs/vscode-java-test/java-extension/com.microsoft.java.test.runner/target/*.jar"),
+        vim.fn.glob(home .. "/Programs/vscode-java-test/java-extension/com.microsoft.java.test.runner/lib/*.jar"),
+}
+
+local workspace_dir = home .. '/workspace'
+
+local config = {
+  cmd = {
+    'java',
+
+    '-Declipse.application=org.eclipse.jdt.ls.core.id1',
+    '-Dosgi.bundles.defaultStartLevel=4',
+    '-Declipse.product=org.eclipse.jdt.ls.core.product',
+    '-Dlog.protocol=true',
+    '-Dlog.level=ALL',
+    '-Xms1g',
+    '--add-modules=ALL-SYSTEM',
+    '--add-opens', 'java.base/java.util=ALL-UNNAMED',
+    '--add-opens', 'java.base/java.lang=ALL-UNNAMED',
+
+    '-jar', jar,
+
+    '-configuration', jdtls_config,
+
+    '-data', workspace_dir
+  },
+
+  settings = {
+    java = {}
+  },
+
+  init_options = {
+        bundles = bundles
+  },
+}
+
+config.on_attach = function(client, bufnr)
+    require('jdtls').setup_dap({ hotcodereplace = 'auto' })
+    require('jdtls.dap').setup_dap_main_class_configs()
+end
+
+require('jdtls').start_or_attach(config)
+vim.cmd("command! DapJavaConfig lua require('jdtls.dap').setup_dap_main_class_configs()")
+```
+
