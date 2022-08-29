@@ -66,7 +66,10 @@ make run
 
 3. Debug the application:
 ```bash
-make run DEBUG=1
+# as of now, this will just call a bash shell upon entry instead of
+# the entry script, giving the user the opportunity to snoop around.
+# This can be easily changed, just look at entry.sh
+make debug
 ```
 
 4. Stop application, should however be stopped automatically:
