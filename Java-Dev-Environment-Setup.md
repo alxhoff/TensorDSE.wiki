@@ -18,13 +18,19 @@ Click the Extensions view on the left hand side or press `Ctrl+Shift+X`. Search 
 
 ### Opening Project
 
-Firstly open the [`Mapping DSE`](https://github.com/alxhoff/TensorDSE/tree/master/Mapping%20DSE) folder from `File->Open Folder`.
+Firstly open the [`DSE`](https://github.com/alxhoff/TensorDSE/tree/master/Mapping%20DSE) folder from `File->Open Folder`.
 
 ### Building project
 
 On the left select the `Gradle` Elephant, then navigate to `TensorDSE->build->build`.
 
-### Debugging
+### Running and Debugging
+
+The working directory needs to be changed to the `TensorDSE` folder (the one inside the `DSE` folder). To do this add `"cwd": "TensorDSE",` to the `launch.json`, which might need to be created first.
+
+Select `TensorDSE->Tasks->application->run` from the Gradle menu.
+
+#### Debugging
 
 Click `Debug Java` in the top right corner from the little drop down menu.
 
