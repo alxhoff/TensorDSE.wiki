@@ -53,9 +53,9 @@ Found [here](https://github.com/alxhoff/TensorDSE/tree/master/Coral%20USB%20Benc
 
 Found [here](https://github.com/alxhoff/TensorDSE/tree/master/Inference%20Operation%20Benchmarking).
 
-### Splitting, Compilation and Re-Combination  of Inference Graphs Containing Multiple Non-Sequential Coral TPU Operations ([Ala](https://github.com/starkaf))
+### Mapping Custom Operations of TF Lite models to run on the Coral Edge TPU USB Hardware Accelerator ([Ala](https://github.com/starkaf))
 
-Found [here](https://github.com/alxhoff/TensorDSE/tree/master/Coral%20TPU%20Graph%20Splitting).
+Found [here](https://github.com/alxhoff/TensorDSE/tree/master/deployment/Model%20Splitting).
 
 ### OpenDSE Mapping ([Alex](https://github.com/alxhoff))
 
