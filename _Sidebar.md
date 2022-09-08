@@ -5,4 +5,5 @@
    - [Coral USB Communication Benchmarking](Coral-USB-Communication-Benchmarking)
    - [Inference Operation Benchmarking](Inference-Operation-Benchmarking)
    - [Docker Environment](Docker)
-4. [Splitting and Recompiling Models Containing Multiple Non Sequential Coral TPU Operations](Splitting and Recompiling Models Containing Multiple Non Sequential Coral TPU Operations)
+4. [Splitting and Recompiling Models Containing Multiple Non Sequential Coral TPU Operations](Splitting and Recompiling Models Containing
+   Multiple Non Sequential Coral TPU Operations)
