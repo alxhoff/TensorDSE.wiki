@@ -1,5 +1,7 @@
 # How to use this project
-## Setup
+## Connect the USB Accelerator 
+
+## Download code
 ```
 git clone https://github.com/alxhoff/TensorDSE/
 cd TensorDSE/deployment/Model Splitting
