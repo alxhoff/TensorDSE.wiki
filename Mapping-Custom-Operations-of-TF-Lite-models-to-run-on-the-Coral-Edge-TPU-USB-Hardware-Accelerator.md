@@ -1,7 +1,6 @@
 # Description
 This work suggests a way to compile operations within a Tensorflow Lite model into custom operations and map them either to run on Google's Coral Edge TPU USB Accelerator or the host's CPU.
 
-# Brief Overview
 As described in their [official website](https://coral.ai/products/accelerator), the Coral USB Accelerator is a hardware device designed by Google to enable the acceleration of Machine Learning models. The USB Accelerator is accustomed with an Application Specific Integration Circuit (ASIC), namely the Edge Tensor Processing Unit which is a chip that is also designed by Google. In fact, the *Edge TPU* is a much smaller version of the original TPU that is used in Google's Cloud Servers. 
 
 The Edge TPU supports only [Tensorflow Lite](https://www.tensorflow.org/lite/guide) models and architectures falling in the category of Artificial Neural Networks. In fact, enjoying what Edge TPU has to offer, in terms of speed and lower power consumption, comes with a flexibility trade-off. Tensorflow Lite models need to fulfill a list of requirements that are fully described in the following [link](https://coral.ai/docs/edgetpu/models-intro#model-requirements).
