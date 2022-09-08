@@ -6,7 +6,7 @@
 - Flatbuffers
 
 
-# Docker
+# Step 1: Install and prepare Docker
 ## Dependencies
 ```
 docker
@@ -140,7 +140,7 @@ Ex:
     edgetpu_compiler -s path/to/model
 ```
 
-# Flabuffers
+# Step 2: Install Flabuffers
 ## Dependencies
 ```
 cmake
@@ -166,7 +166,7 @@ To convert a `.json` file into `.tflite`, run:
 flatc -b <path/to/schema.fbs> <path/to/model.json>
 ```
 
-# How to use this project
+# Step 3: How to use this project
 ## Setup
 ```
 git clone https://github.com/alxhoff/TensorDSE/
