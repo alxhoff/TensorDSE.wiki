@@ -6,7 +6,7 @@ As described in their [official website](https://coral.ai/products/accelerator),
 
 The Edge TPU supports only [Tensorflow Lite](https://www.tensorflow.org/lite/guide) models and architectures falling in the category of Artificial Neural Networks. In fact, enjoying what Edge TPU has to offer, in terms of speed and lower power consumption, comes with a flexibility trade-off. Tensorflow Lite models need to fulfill a list of requirements that are fully described in the following [link](https://coral.ai/docs/edgetpu/models-intro#model-requirements).
 
-## The issue addressed by this project
+# The issue addressed by this project
 In order to be able to run inference on the Edge TPU, our Tensorflow Lite model needs to be compiled using a tool provided by Coral, the [Edge TPU Compiler](https://coral.ai/docs/edgetpu/models-intro#compiling). However, the Edge TPU Compiler is designed in a way that it either compiles the whole model (by fusing all model operations into one 'edgetpu-custom-op') or, in case an unsupported operation is encountered, only the upper portion of the model gets compiled. The Edge TPU is only able to execute custom operations that are specifically compiled for it, which forces the uncompiled portion of the model to run on the CPU of the host computer. A more detailed description of the inner workings of the Edge TPU Compiler can be found in the link above. 
 
 ## The solution proposed by this project
