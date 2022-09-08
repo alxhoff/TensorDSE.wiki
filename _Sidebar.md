@@ -7,3 +7,4 @@
    - [Docker Environment](Docker)
 4. [Mapping Custom Operations of TF Lite models to run on the Coral Edge TPU USB Hardware Accelerator](https://github.com/alxhoff/TensorDSE/wiki/Mapping-Custom-Operations-of-TF-Lite-models-to-run-on-the-Coral-Edge-TPU-USB-Hardware-Accelerator)
    - [Prepare Work Environment](https://github.com/alxhoff/TensorDSE/wiki/Prepare-Work-Environment)
+   - [Usage](https://github.com/alxhoff/TensorDSE/wiki/Usage)
