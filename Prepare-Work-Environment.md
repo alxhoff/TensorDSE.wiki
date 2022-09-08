@@ -163,7 +163,6 @@ cd vcpkg
 ```
 sudo ln -s <full-path-to-flatc>/flatc /usr/local/bin/flatc
 chmod +x <full-path-to-flatc>
-
 ```
 ## Flatbuffers Compiler Usage
 To convert a `.tflite` file into `.json`, run:
