@@ -4,7 +4,7 @@
 ## Download code
 ```
 git clone https://github.com/alxhoff/TensorDSE/
-cd TensorDSE/deployment/Model Splitting
+cd TensorDSE/deployment/model_splitting
 ```
 **After cloning the repository, make sure to provide your `.tflite` model by placing it inside the `TensorDSE/deployment/Model Splitting/models/source_model/tflite/`directory.**
 
