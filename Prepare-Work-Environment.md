@@ -156,6 +156,15 @@ cd vcpkg
 ./vcpkg integrate install
 ./vcpkg install flatbuffers
 ```
+## Set Up Flabuffers compiler to be used in Terminal:
+- Locate the `flatc` binary inside `vcpkg/` directory. The default path to `flatc` is `vcpkg/installed/x64-linux/tools/flatbuffers`.
+
+- Run
+```
+sudo ln -s <full-path-to-flatc>/flatc /usr/local/bin/flatc
+chmod +x <full-path-to-flatc>
+
+```
 ## Flatbuffers Compiler Usage
 To convert a `.tflite` file into `.json`, run:
 ```
