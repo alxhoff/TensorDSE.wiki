@@ -8,18 +8,18 @@ There are two approaches for building the tooling, either build it manually on y
 
 ## Docker
 
-Tensorflow provides reconfigured Docker images with all Tensorflow dependencies already installed, pull the Docker with
+Tensorflow provides reconfigured Docker images with all Tensorflow dependencies already installed, pull the development environment Docker with
 
 ```
-docker pull tensorflow/tensorflow
+docker pull tensorflow/tensorflow:devel
 ```
 
 Then fire up a terminal in the Docker
 
 ```
-docker run -it tensorflow/tensorflow bash
+docker run -it tensorflow/tensorflow:devel bash
 ```
-Now follow the instructions below in [Invoking Build](#Invoking-Build). Note, you'll probably need to install Git with `apt-get install git`.
+Now follow the instructions below in [Invoking Build](#Invoking-Build). 
 
 ## Non-Docker
 
