@@ -44,7 +44,7 @@ Once this is complete running `bazel version` should show version 1.2.1.
 
 ## Invoking Build
 
-After cloning the Tensorflow source `git clone https://github.com/tensorflow/tensorflow.git`, Tensorflow must be configured by running `./configure`, specify appropriate software versions when prompted. For simply building the tool one does not need to include all the extra build configurations, eg. CUDA.
+After cloning the Tensorflow source `git clone https://github.com/tensorflow/tensorflow.git`, note that the `devel` Docker has the Tensorflow source in `/tensorflow_src`, Tensorflow must be configured by running `./configure`, specify appropriate software versions when prompted. For simply building the tool one does not need to include all the extra build configurations, eg. CUDA.
 
 Then to build the `summarize_graph` tool, from the root Tensorflow directory execute
 
