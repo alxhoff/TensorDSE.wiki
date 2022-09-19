@@ -2,11 +2,30 @@ As originally done in the work from Ines, the TFLite models must be summarized i
 
 The revised approach uses the same tool but produces a JSON representation of the model instead of a raw text.
 
-# Building `summarize_graph` Tool 
+There are two approaches for building the tooling, either build it manually on your system or build using Docker with all dependencies already sorted. Building on your own machine can prove challenging, somewhat easier with Debian based systems due to their very old default software versions, but on Arch systems the bleeding edge versioning on installed compiler tools can prove tricky. Below is some explanation to changing the Bazel version if required\, any further versioning issues are up to you to solve as I swapped to Docker for building the tooling after finding my GCC was 3 major releases too high for Tensorflow.
+
+# Building `summarize_graph` Tool
+
+## Docker
+
+Tensorflow provides reconfigured Docker images with all Tensorflow dependencies already installed, pull the Docker with
+
+```
+docker pull tensorflow/tensorflow
+```
+
+Then fire up a terminal in the Docker
+
+```
+docker run -it tensorflow/tensorflow bash
+```
+Now follow the instructions below in [Invoking Build](#Invoking-Build). Note, you'll probably need to install Git with `apt-get install git`.
+
+## Non-Docker
 
 Located in Tensorflow's [Graph Transform Tool](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/tools/graph_transforms), one must first build the tool before one can use it.
 
-## Bazel Version
+### Bazel Version
 
 At the time of writing this Tensorflow requires the very old version 1.2.1 of Bazel to build the tool. A binary is available for download [here](https://github.com/bazelbuild/bazel/releases/tag/1.2.1).
 
