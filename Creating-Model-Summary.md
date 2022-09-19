@@ -13,8 +13,7 @@ Tensorflow provides reconfigured Docker images with all Tensorflow dependencies 
 ```
 docker pull tensorflow/tensorflow:devel
 ```
-
-Then fire up a terminal in the Docker
+If you want GPU support then I'd recommend the `devel-gpu` docker instead. Then fire up a terminal in the Docker
 
 ```
 docker run -it tensorflow/tensorflow:devel bash
