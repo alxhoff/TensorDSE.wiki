@@ -1,4 +1,4 @@
-As originally done in the work from Ines, the TFLite models must be summarized into a data input that can be used by the DSE to build the application graph. The [original](https://github.com/alxhoff/TensorDSE/blob/55edb65281359f91088e37bccd215c81053edc3d/benchmarking/.InesOriginal/scripts/bench_script.py#L237) method used the `summarize_graph` Tensorflow tool to generate a text output that could then be parsed into the the DSE. 
+As originally done in the work from Ines, the models must be summarized into a data input that can be used by the DSE to build the application graph. The [original](https://github.com/alxhoff/TensorDSE/blob/55edb65281359f91088e37bccd215c81053edc3d/benchmarking/.InesOriginal/scripts/bench_script.py#L237) method used the `summarize_graph` Tensorflow tool to generate a text output that could then be parsed into the the DSE. 
 
 The revised approach uses the same tool but produces a JSON representation of the model instead of a raw text.
 
@@ -93,8 +93,8 @@ If you have the appropriate libraries installed on your systems you should be ab
 
 ## Running Conversion
 
-To run the conversion in docker we must also mount the folder containing our model that is to be summarized into the Docker container. Thus we need to run the following to execute the conversion using our local Tensorflow source
+To run the conversion in docker we must also mount the folder containing our model that is to be summarized into the Docker container. Thus we need to run the following to execute the conversion using our local Tensorflow source and the output folder where the tool binary was built into.
 
 ```
-docker run -it -v $TENSORFLOW_SRC:/mnt/tensorflow:rw -v $MODEL_FOLDER:/mnt/models:rw tensorflow/tensorflow:devel-gpu $TENSORFLOW_SRC/bazel-bin/tensorflow/tools/graph_transforms/summarize_graph --in_graph=/mnt/models/$TARGET_MODEL.tflite
+docker run -it -v $TENSORFLOW_SRC:/mnt/tensorflow:rw -v $MODEL_FOLDER:/mnt/models:rw tensorflow/tensorflow:devel-gpu -v $OUTPUT_DIR:/mnt/output /mnt/output/execroot/org_tensorflow/bazel-out/k8-opt/bin/tensorflow/tools/graph_transforms/summarize_graph --in_graph=/mnt/models/$TARGET_MODEL
 ```
