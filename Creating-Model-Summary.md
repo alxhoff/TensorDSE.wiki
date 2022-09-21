@@ -51,3 +51,20 @@ Then to build the `summarize_graph` tool, from the root Tensorflow directory exe
 ```bazel build tensorflow/tools/graph_transforms:summarize_graph```
 
 This may take a few minutes to complete depending on how potato your system is.
+
+The compiled binary will appear in the directory `bazel-bin/tensorflow/tools/graph_transforms`. 
+
+To copy this binary to your host system you will need to find the docker ID (the docker must be running). Assuming you have just 1 Docker running the command `docker ps` will provide you with the ID. The ID should also be viewable from inside the docker on the command line, eg. `root@$DOCKER_ID`.
+
+Then to copy the file run
+
+```docker cp $DOCKER_ID:$TENSORFLOW_SRC_LOCATION/bazel-bin/tensorflow/tools/graph_transforms/summarize_graph ~/Downloads/```
+
+Eg.
+
+```docker cp 5a847d0a8e49:/tensorflow_src/bazel-bin/tensorflow/tools/graph_transforms/summarize_graph ~/Downloads/```
+
+If you have the appropriate libraries installed on your systems you should be able to invoke the executable, else you can invoke the executable on a target file by running the conversion in docker.
+
+## Running Conversion
+
