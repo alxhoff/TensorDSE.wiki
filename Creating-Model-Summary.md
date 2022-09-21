@@ -18,6 +18,15 @@ If you want GPU support then I'd recommend the `devel-gpu` docker instead. Then 
 ```
 docker run -it tensorflow/tensorflow:devel bash
 ```
+
+As docker does not have persistent storage if we build the tool inside the docker file system we will need to rebuild it every time, as the build takes a few minutes to complete, this is not ideal.  As such we should mount our own Tensorflow source to build directly into such that the compiled binary is persistent.
+
+To mount your Tensorflow source add the following to your docker command
+
+```
+docker run -it -v $TENSORFLOW_SRC:/mnt/tensorflow tensorflow/tensorflow:devel-gpu bash
+```
+
 Now follow the instructions below in [Invoking Build](#Invoking-Build). 
 
 ## Non-Docker
@@ -44,7 +53,7 @@ Once this is complete running `bazel version` should show version 1.2.1.
 
 ## Invoking Build
 
-After cloning the Tensorflow source `git clone https://github.com/tensorflow/tensorflow.git`, note that the `devel` Docker has the Tensorflow source in `/tensorflow_src`, Tensorflow must be configured by running `./configure`, specify appropriate software versions when prompted. For simply building the tool one does not need to include all the extra build configurations, eg. CUDA.
+After cloning the Tensorflow source `git clone https://github.com/tensorflow/tensorflow.git`, note that the `devel` Docker has the Tensorflow source in `/tensorflow_src` but this is not persistent, Tensorflow must be configured by running `./configure`, specify appropriate software versions when prompted. For simply building the tool one does not need to include all the extra build configurations, eg. CUDA.
 
 Then to build the `summarize_graph` tool, from the root Tensorflow directory execute
 
@@ -52,7 +61,23 @@ Then to build the `summarize_graph` tool, from the root Tensorflow directory exe
 
 This may take a few minutes to complete depending on how potato your system is.
 
-The compiled binary will appear in the directory `bazel-bin/tensorflow/tools/graph_transforms`. 
+### Output
+
+The compiled binary will by default appear in the directory `bazel-bin/tensorflow/tools/graph_transforms`.
+
+To output the binary somewhere more useful, mount a directory into the Docker container and set the Bazel output to this directory
+
+```
+docker run -it -v $OUTPUT_DIR:/mnt/output tensorflow/tensorflow:devel-gpu bash
+```
+
+then instead run
+
+```bazel build tensorflow/tools/graph_transforms:summarize_graph --output_base=/mnt/output```
+
+this will cause the output executable to be output to `/mnt/output/execroot/org_tensorflow/bazel-out/k8-opt/bin/tensorflow/tools/graph_transforms/summarize_graph`.
+
+### Copying to Host
 
 To copy this binary to your host system you will need to find the docker ID (the docker must be running). Assuming you have just 1 Docker running the command `docker ps` will provide you with the ID. The ID should also be viewable from inside the docker on the command line, eg. `root@$DOCKER_ID`.
 
@@ -68,3 +93,8 @@ If you have the appropriate libraries installed on your systems you should be ab
 
 ## Running Conversion
 
+To run the conversion in docker we must also mount the folder containing our model that is to be summarized into the Docker container. Thus we need to run the following to execute the conversion using our local Tensorflow source
+
+```
+docker run -it -v $TENSORFLOW_SRC:/mnt/tensorflow:rw -v $MODEL_FOLDER:/mnt/models:rw tensorflow/tensorflow:devel-gpu $TENSORFLOW_SRC/bazel-bin/tensorflow/tools/graph_transforms/summarize_graph --in_graph=/mnt/models/$TARGET_MODEL.tflite
+```
