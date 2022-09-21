@@ -2,7 +2,7 @@
    - [Java Dev Environment Setup](Java-Dev-Environment-Setup)
    - [Ines' Notes](Ines'-Notes)
 3. [Benchmarking](Benchmarking)
-   - [Creating Model Summary](Creating-Model-Summary)
+   - [Creating Model Summary (Not TFLite)](Creating-Model-Summary-(Not-TFLite))
    - [Coral USB Communication Benchmarking](Coral-USB-Communication-Benchmarking)
    - [Inference Operation Benchmarking](Inference-Operation-Benchmarking)
    - [Docker Environment](Docker)
