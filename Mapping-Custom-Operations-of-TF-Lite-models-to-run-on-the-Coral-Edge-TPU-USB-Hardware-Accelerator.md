@@ -1,0 +1,12 @@
+# Description
+This work suggests a way to compile operations within a Tensorflow Lite model into custom operations and map them either to run on Google's Coral Edge TPU USB Accelerator or the host's CPU.
+
+As described in their [official website](https://coral.ai/products/accelerator), the Coral USB Accelerator is a hardware device designed by Google to enable the acceleration of Machine Learning models. The USB Accelerator is accustomed with an Application Specific Integration Circuit (ASIC), namely the Edge Tensor Processing Unit which is a chip that is also designed by Google. In fact, the *Edge TPU* is a much smaller version of the original TPU that is used in Google's Cloud Servers. 
+
+The Edge TPU supports only [Tensorflow Lite](https://www.tensorflow.org/lite/guide) models and architectures falling in the category of Artificial Neural Networks. In fact, enjoying what Edge TPU has to offer, in terms of speed and lower power consumption, comes with a flexibility trade-off. Tensorflow Lite models need to fulfill a list of requirements that are fully described in the following [link](https://coral.ai/docs/edgetpu/models-intro#model-requirements).
+
+# The issue addressed by this project
+In order to be able to run inference on the Edge TPU, our Tensorflow Lite model needs to be compiled using a tool provided by Coral, the [Edge TPU Compiler](https://coral.ai/docs/edgetpu/models-intro#compiling). However, the Edge TPU Compiler is designed in a way that it either compiles the whole model (by fusing all model operations into one 'edgetpu-custom-op') or, in case an unsupported operation is encountered, only the upper portion of the model gets compiled. The Edge TPU is only able to execute custom operations that are specifically compiled for it, which forces the uncompiled portion of the model to run on the CPU of the host computer. A more detailed description of the inner workings of the Edge TPU Compiler can be found in the link above. 
+
+# The solution proposed by this project
+The code found in this project solves the compiler issue by converting the Tensorflow Lite model (.tflite) into a JSON (.json) file. The JSON representation of the model is achieved using the [Flatbuffers Compiler](https://google.github.io/flatbuffers/flatbuffers_guide_using_schema_compiler.html), a tool also provided by Google, that allows the conversion of a Flatbuffer (our Tensorflow Lite model) into a JSON format, without losing any parameters or data.
