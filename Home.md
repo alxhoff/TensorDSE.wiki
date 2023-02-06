@@ -45,11 +45,11 @@ These works have been developed and a complete flow is in the process of being c
 
 ## Current Functional Blocks
 
-### Coral TPU USB Communication Benchmarking (Daniel](https://github.com/duclos-cavalcanti))
+### Coral TPU USB Communication Benchmarking ([Daniel](https://github.com/duclos-cavalcanti))
 
 Found [here](https://github.com/alxhoff/TensorDSE/tree/master/Coral%20USB%20Benchmarking).
 
-### Inference Model Operation Benchmarking (Daniel](https://github.com/duclos-cavalcanti))
+### Inference Model Operation Benchmarking ([Daniel](https://github.com/duclos-cavalcanti))
 
 Found [here](https://github.com/alxhoff/TensorDSE/tree/master/Inference%20Operation%20Benchmarking).
 
