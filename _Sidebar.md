@@ -1,6 +1,8 @@
 1. [OpenDSE Opt4J Mapping DSE](OpenDSE-Opt4J-Mapping-DSE)
    - [Java Dev Environment Setup](Java-Dev-Environment-Setup)
    - [Ines' Notes](Ines'-Notes)
+   - [IPL Mappings and Schedule](ILP-Mappings-and-Schedule)
+   - [Heuristic Mapping and ILP Schedule](Heuristic-Mapping-and-ILP-Schedule)
 3. [Benchmarking](Benchmarking)
    - [Creating Model Summary (Not TFLite)](Creating-Model-Summary-(Not-TFLite))
    - [Creating Model Summary (TFLite)](Creating-Model-Summary-(TFLite))
