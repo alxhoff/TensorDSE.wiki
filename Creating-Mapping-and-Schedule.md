@@ -1,2 +1,2 @@
 
-![flow](images/creating_mapping_and_schedule.drawio.png)
+![flow](images/creating_mapping_and_schedule.png)
