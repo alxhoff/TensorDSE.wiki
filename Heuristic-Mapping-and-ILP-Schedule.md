@@ -1,3 +1,3 @@
-
+OpenDSE takes in a `specification` which is the combination of the application graph, architecture graph and the set of possible mappings. All of which are generated from the input JSON files via a `SpecificationDefinition`. The search heuristic then produces solutions that need to be evaluated and given a cost, ie. the cost of the mapping and schedule needs to be determined and returned to the heuristic. This is done in the evaluator passed to the heuristic. Below the rough blocks of the flow are outlined.
 
 ![OpenDSE Flow](images/opendse_flow.png)
