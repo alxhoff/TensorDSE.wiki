@@ -10,6 +10,11 @@
    - [Coral USB Communication Benchmarking](Coral-USB-Communication-Benchmarking)
    - [Inference Operation Benchmarking](Inference-Operation-Benchmarking)
    - [Docker Environment](Docker)
-3. [Mapping Custom Operations of TF Lite models to run on the Coral Edge TPU USB Hardware Accelerator](https://github.com/alxhoff/TensorDSE/wiki/Mapping-Custom-Operations-of-TF-Lite-models-to-run-on-the-Coral-Edge-TPU-USB-Hardware-Accelerator)
+3. [Deployment](Deployment)
    - [Prepare Work Environment](Prepare-Work-Environment)
+       * [Common Dependencies](Common Dependencies)
+       * [GPU Dependencies](Common Dependencies)
+       * [TPU Dependencies](Common Dependencies)
+          - [Mapping Custom Operations of TF Lite models to run on the Coral Edge TPU USB Hardware Accelerator](https://github.com/alxhoff/TensorDSE/wiki/Mapping-Custom-Operations-of-TF-Lite-models-to-run-on-the-Coral-Edge-TPU-USB-Hardware-Accelerator)
+
    - [Usage](Usage)
