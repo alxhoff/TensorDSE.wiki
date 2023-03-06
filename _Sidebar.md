@@ -13,8 +13,8 @@
 3. [Deployment](Deployment)
    - [Prepare Work Environment](Prepare-Work-Environment)
        - [Common Dependencies](Common Dependencies)
-       - [GPU Dependencies](Common Dependencies)
-       - [TPU Dependencies](Common Dependencies)
+       - [GPU Dependencies](GPU Dependencies)
+       - [TPU Dependencies](TPU Dependencies)
        - [Mapping Custom Operations of TF Lite models to run on the Coral Edge TPU USB Hardware Accelerator](https://github.com/alxhoff/TensorDSE/wiki/Mapping-Custom-Operations-of-TF-Lite-models-to-run-on-the-Coral-Edge-TPU-USB-Hardware-Accelerator)
 
    - [Usage](Usage)
