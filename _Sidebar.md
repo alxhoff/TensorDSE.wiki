@@ -12,5 +12,6 @@
    - [Docker Environment](Docker)
 3. [Deployment](Deployment)
    - [Prepare Work Environment](Prepare-Work-Environment)
+       * [Docker](Docker)
    - [Mapping Custom Operations of TF Lite models to run on the Coral Edge TPU USB Hardware Accelerator](https://github.com/alxhoff/TensorDSE/wiki/Mapping-Custom-Operations-of-TF-Lite-models-to-run-on-the-Coral-Edge-TPU-USB-Hardware-Accelerator)
    - [Usage](Usage)
