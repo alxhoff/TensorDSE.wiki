@@ -29,7 +29,7 @@ sudo usermod -aG wireshark <user>
 
 4. Build docker
 ```sh
-cd Inference\ Operation\ Benchmarking
+cd benchmarking
 make
 ```
 
