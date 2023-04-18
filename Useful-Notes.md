@@ -1,13 +1,36 @@
 # CUDA
 
-On Arch systems the default CUDA has, as of writing this, moved to 12.X. If CUDA 11.X is required it can be installed from the AURs but one must also export the `lib64` directory in `.bashrc` to `LD_LIBRARY_PATH`.
+On Arch systems the default CUDA has, as of writing this, moved to 12.X. If CUDA 11.X is required it can be installed from the AURs but one must also export the `lib64` directory to `LD_LIBRARY_PATH` and set `CUDA_HOME` in your `.bashrc` such that the correct version is used.
 
 For example my `.bashrc` entries for CUDA currently look like.
 
+### Arch Version
 ```
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/opt/cuda/lib64"
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/opt/cuda-11.1/lib64"
 export CUDA_HOME=/opt/cuda/
 export PATH="/opt/cuda/bin:$PATH"
 export CPATH="/opt/cuda/include:$CPATH"
 ```
+
+### AUR/Other Version
+```
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/opt/cuda-11.1/lib64"
+export CUDA_HOME=/opt/cuda-11.1/
+export PATH="/opt/cuda-11.1/bin:$PATH"
+export CPATH="/opt/cuda-11.1/include:$CPATH"
+```
+
+## Installing a specific CUDA version
+
+One can download CUDA versions from the Arch archives [here](https://archive.archlinux.org/packages/c/cuda/) and use `pacman` to install.
+
+Eg.
+```
+sudo pacman -U --noconfirm cuda-11.2.2-2-x86_64.pkg.tar.zst
+```
+
+Use `--nodeps` if necessary.
+
+Similarly `cudnn` packages can be found [here](https://archive.archlinux.org/packages/c/cudnn/).
+
+Which version of `cudnn` is required for which version of `cuda` can be found [here](https://docs.nvidia.com/deeplearning/cudnn/support-matrix/index.html).
