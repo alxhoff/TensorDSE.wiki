@@ -1,3 +1,4 @@
+0. [Useful Notes](Useful-Notes)
 1. [OpenDSE Opt4J Mapping DSE](OpenDSE-Opt4J-Mapping-DSE)
    - [Java Dev Environment Setup](Java-Dev-Environment-Setup)
    - [Ines' Notes](Ines'-Notes)
