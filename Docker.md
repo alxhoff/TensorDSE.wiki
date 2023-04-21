@@ -82,3 +82,7 @@ make stop
 make clean
 ```
 
+6. Tensorflow Source
+For programs requiring Tensorflow, for example building of the `summarize_graph` tool, one will need the TF source.
+
+This by default can be found in `/home/tensorflow_$TF_VERSION`.
