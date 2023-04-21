@@ -49,6 +49,15 @@ For myself the two libraries I care about, `libnvinfer.so.7` and `libnvinfer_plu
 ln -s /home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/libnvinfer.so.8 /home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/libnvinfer.so.7
 ln -s /home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/libnvinfer_plugin.so.8 /home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/libnvinfer_plugin.so.7
 ```
+Finally we need to add this path to the `LD_LIBRARY_PATH`. Adding 
+
+```
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$INSTALL_PATH
+```
+For me this evaluates to
+```
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/
+```
 
 ### Other
 
