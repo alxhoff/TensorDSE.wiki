@@ -34,3 +34,9 @@ Use `--nodeps` if necessary.
 Similarly `cudnn` packages can be found [here](https://archive.archlinux.org/packages/c/cudnn/).
 
 Which version of `cudnn` is required for which version of `cuda` can be found [here](https://docs.nvidia.com/deeplearning/cudnn/support-matrix/index.html).
+
+### Check CUDA version
+
+```
+nvcc --version
+```
