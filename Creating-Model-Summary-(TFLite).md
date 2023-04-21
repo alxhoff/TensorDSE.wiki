@@ -35,9 +35,7 @@ python -m pip install metrics visualization
 
 ### Other
 
-#### Cuda 11
-
-See [this](https://github.com/alxhoff/TensorDSE/wiki/Useful-Notes#installing-a-specific-cuda-version) wiki entry.
+I would recommend installing the following dependencies in the order: `cudnn`, `cuda-tools` and finally `cuda`.
 
 #### Cudnn
 
@@ -46,3 +44,13 @@ sudo pacman -Sy cudnn
 ```
 
 Also [this](https://github.com/alxhoff/TensorDSE/wiki/Useful-Notes#installing-a-specific-cuda-version) wiki entry if you need a specific `cudnn` version. 
+
+#### Cuda tools
+
+```
+sudo pacman -Sy cuda-tools
+```
+
+#### Cuda 11
+
+See [this](https://github.com/alxhoff/TensorDSE/wiki/Useful-Notes#installing-a-specific-cuda-version) wiki entry.
