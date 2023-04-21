@@ -30,7 +30,24 @@ options:
 ### Python
 ```
 python -m pip install git+https://github.com/siliconlabs/mltk.git
-python -m pip install metrics visualization
+python -m pip install metrics visualization tensorrt
+```
+
+#### TensorRT symlinks
+
+It stupidly seems that there is no 7.X versions of `tensorrt` available on `pip`, but luckily 8.X is compatible with 7.X so we can just symlink 8.X to 7.X.
+
+Check where you libraries are installed 
+
+```
+sudo find / -name "libnvinfer*"
+```
+
+For myself the two libraries I care about, `libnvinfer.so.7` and `libnvinfer_plugin.so.7`, are both located in `$HOME/.local/lib/python3.10/site-packages/tensorrt` so I can symlink using
+
+```
+ln -s /home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/libnvinfer.so.8 /home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/libnvinfer.so.7
+ln -s /home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/libnvinfer_plugin.so.8 /home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/libnvinfer_plugin.so.7
 ```
 
 ### Other
