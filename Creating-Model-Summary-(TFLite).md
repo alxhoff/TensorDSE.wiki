@@ -24,3 +24,25 @@ options:
   --output OUTPUT       Filename of output JSON file
 
 ```
+
+## Dependencies
+
+### Python
+```
+python -m pip install git+https://github.com/siliconlabs/mltk.git
+python -m pip install metrics visualization
+```
+
+### Other
+
+#### Cuda 11
+
+See [this](https://github.com/alxhoff/TensorDSE/wiki/Useful-Notes#installing-a-specific-cuda-version) wiki entry.
+
+#### Cudnn
+
+```
+sudo pacman -Sy cudnn
+```
+
+Also [this](https://github.com/alxhoff/TensorDSE/wiki/Useful-Notes#installing-a-specific-cuda-version) wiki entry if you need a specific `cudnn` version. 
