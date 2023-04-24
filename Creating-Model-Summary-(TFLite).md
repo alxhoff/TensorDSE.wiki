@@ -27,29 +27,53 @@ options:
 
 ## Dependencies
 
+Update all python packages, important is setup tools
+
+```
+python -m pip list --outdated --format=freeze | grep -v '^\-e' | cut -d = -f 1 | xargs -n1 python -m pip install -U 
+```
+
 ### Python
 ```
 python -m pip install git+https://github.com/siliconlabs/mltk.git
 python -m pip install metrics visualization tensorrt
 ```
 
-### TensorRT (Arch)
+### TensorRT version 7
 
 It stupidly seems that there is no 7.X versions of `tensorrt` available on `pip`, but luckily 8.X is compatible with 7.X so we can just symlink 8.X to 7.X.
 
-Check where you libraries are installed 
+#### Installing (Ubuntu)
+
+```
+apt-get install libnvinfer8 libnvinfer-plugin8
+```
+
+#### Installing (Arch)
+
+To install TenorRT you must download the package from NVidia's website [here]( https://developer.nvidia.com/tensorrt/) (login required) and place it in the package folder from [this](https://aur.archlinux.org/tensorrt.git) AUR repo.
+
+``` 
+git clone https://aur.archlinux.org/tensorrt.git
+```
+and place the TensorRT file inside that folder. Then run `makepkg -si` from the folder. You might need to change the cuda version within the PKGBUILD file to be that of the one you want, for me this was changing 12.0 -> 11.8.
+
+### Version 7 required
+
+Check where you libraries are installed
 
 ```
 sudo find / -name "libnvinfer*"
 ```
 
-For myself the two libraries I care about, `libnvinfer.so.7` and `libnvinfer_plugin.so.7`, are both located in `$HOME/.local/lib/python3.10/site-packages/tensorrt` so I can symlink using
+On the docker image, for example, the libraries, `libnvinfer.so.7` and `libnvinfer_plugin.so.7`, are both located in `/usr/lib/x86_64-linux-gnu` so I can symlink using
 
 ```
-ln -s /home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/libnvinfer.so.8 /home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/libnvinfer.so.7
-ln -s /home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/libnvinfer_plugin.so.8 /home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/libnvinfer_plugin.so.7
+ln -s /usr/lib/x86_64-linux-gnu/libnvinfer.so.8 /usr/lib/x86_64-linux-gnu/libnvinfer.so.7
+ln -s /usr/lib/x86_64-linux-gnu/libnvinfer_plugin.so.8 /usr/lib/x86_64-linux-gnu/libnvinfer_plugin.so.7
 ```
-Finally we need to add this path to the `LD_LIBRARY_PATH`. Adding 
+
+Finally we need to add this path to the `LD_LIBRARY_PATH` if it is not already, check with `echo $LD_LIBRARY_PATH`. Adding 
 
 ```
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$INSTALL_PATH
@@ -58,6 +82,7 @@ For me this evaluates to
 ```
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/alxhoff/.local/lib/python3.10/site-packages/tensorrt/
 ```
+on my personal machine.
 
 ### Other
 
