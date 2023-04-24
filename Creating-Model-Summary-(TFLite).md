@@ -33,7 +33,7 @@ python -m pip install git+https://github.com/siliconlabs/mltk.git
 python -m pip install metrics visualization tensorrt
 ```
 
-#### TensorRT symlinks
+### TensorRT (Arch)
 
 It stupidly seems that there is no 7.X versions of `tensorrt` available on `pip`, but luckily 8.X is compatible with 7.X so we can just symlink 8.X to 7.X.
 
