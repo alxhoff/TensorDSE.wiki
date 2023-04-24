@@ -35,7 +35,7 @@ python -m pip list --outdated --format=freeze | grep -v '^\-e' | cut -d = -f 1 |
 
 ### Python
 ```
-python -m pip install git+https://github.com/siliconlabs/mltk.git
+python -m pip install silabs-mltk[full] --upgrade
 python -m pip install metrics visualization tensorrt
 ```
 
