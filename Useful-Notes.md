@@ -1,8 +1,35 @@
+# Checking GPU
+
+## How many GPUs are detected on your system
+
+To check GPU drivers
+
+```
+sudo lshw -C display
+```
+
+## Tensorflow GPUs
+
+```
+import tensorflow as tf
+print("Num GPUs Available: ", len(tf.config.list_physical_devices('GPU')))
+```
+
+## CUDA GPUs
+
 # CUDA
 
 On Arch systems the default CUDA has, as of writing this, moved to 12.X. If CUDA 11.X is required it can be installed from the AURs but one must also export the `lib64` directory to `LD_LIBRARY_PATH` and set `CUDA_HOME` in your `.bashrc` such that the correct version is used.
 
 For example my `.bashrc` entries for CUDA currently look like.
+
+## Checking versions
+
+```
+nvcc --version
+```
+
+## Installing
 
 ### Arch Version
 ```
