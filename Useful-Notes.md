@@ -53,7 +53,7 @@ One can download CUDA versions from the Arch archives [here](https://archive.arc
 
 Eg.
 ```
-sudo pacman -U --noconfirm cuda-11.2.2-2-x86_64.pkg.tar.zst
+sudo pacman -U --noconfirm --nodeps cuda-11.8.0-1-x86_64.pkg.tar.zst
 ```
 
 Use `--nodeps` if necessary.
