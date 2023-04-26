@@ -8,6 +8,7 @@
 2. [Benchmarking](Benchmarking)
    - [Creating Model Summary (Not TFLite)](Creating-Model-Summary-(Not-TFLite))
    - [Creating Model Summary (TFLite)](Creating-Model-Summary-(TFLite))
+   - [Create a Hardware Architecture Summary](Creating-a-Hardware-Architecture-Summary)
    - [Coral USB Communication Benchmarking](Coral-USB-Communication-Benchmarking)
    - [Inference Operation Benchmarking](Inference-Operation-Benchmarking)
    - [Docker Environment](Docker)
