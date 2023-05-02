@@ -39,6 +39,16 @@ python -m pip install silabs-mltk[full] --upgrade
 python -m pip install metrics visualization tensorrt
 ```
 
+#### Error with MLTK
+
+If you're getting errors during intalling MLTK that are due to the `abseil` library then it could be due to the problem discussed [here](https://github.com/opencv/opencv/issues/23466). For me the solution was to download [this](https://github.com/abseil/abseil-cpp/archive/refs/tags/20220623.1.tar.gz) version of the `abseil` library then make and install it by running
+
+```
+mkdir build && cd build
+cmake ..
+sudo make install
+```
+
 ### TensorRT version 7
 
 It stupidly seems that there is no 7.X versions of `tensorrt` available on `pip`, but luckily 8.X is compatible with 7.X so we can just symlink 8.X to 7.X.
