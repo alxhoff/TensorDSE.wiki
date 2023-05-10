@@ -39,12 +39,18 @@ export PATH="/opt/cuda/bin:$PATH"
 export CPATH="/opt/cuda/include:$CPATH"
 ```
 
-### AUR/Other Version
+### AUR/Other Versions
 ```
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/opt/cuda-11.1/lib64"
 export CUDA_HOME=/opt/cuda-11.1/
 export PATH="/opt/cuda-11.1/bin:$PATH"
 export CPATH="/opt/cuda-11.1/include:$CPATH"
+```
+
+### If needing multiple static libraries
+One can also include, for example, both 11.X and 12.X static libraries if needed
+```
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/opt/cuda/lib64:/opt/cuda-11.1/lib64"
 ```
 
 ## Installing a specific CUDA version
