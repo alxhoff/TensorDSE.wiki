@@ -4,7 +4,7 @@
 
 ## Creating Wrapper
 
-From the `Mapping DSE` folder run `gradle6 wrapper` to create the wrapper binary `gradlew`.
+From the `TensorDSE/DSE` folder run `gradle6 wrapper` to create the wrapper binary `gradlew`.
 
 # IDE Integration
 
