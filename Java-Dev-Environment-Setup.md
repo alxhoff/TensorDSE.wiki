@@ -18,7 +18,7 @@ Click the Extensions view on the left hand side or press `Ctrl+Shift+X`. Search 
 
 ### Opening Project
 
-Firstly open the [`DSE`](https://github.com/alxhoff/TensorDSE/tree/master/Mapping%20DSE) folder from `File->Open Folder`.
+Firstly open the [`DSE`](https://github.com/alxhoff/TensorDSE/tree/master/Mapping%20DSE) folder from `File->Open Folder`. Note you will not have a good time if you open the main repository folder in VSCode, as this will not trigger VSCode to recognize the Java project.
 
 ### Building project
 
