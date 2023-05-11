@@ -32,7 +32,7 @@ Select `TensorDSE->Tasks->application->run` from the Gradle menu.
 
 #### Debugging
 
-Click `Debug Java` in the top right corner from the little drop down menu.
+Click the bug icon next to run from the Gradle menu.
 
 ## Eclipse IDE
 
