@@ -26,7 +26,7 @@ On the left select the `Gradle` Elephant, then navigate to `TensorDSE->build->bu
 
 ### Running and Debugging
 
-The working directory needs to be changed to the `TensorDSE` folder (the one inside the `DSE` folder). To do this add `"cwd": "TensorDSE",` to the `launch.json`, which might need to be created first.
+The working directory needs to be changed to the `TensorDSE` folder (the one inside the `DSE` folder). To do this add `"cwd": "${workspaceRoot}/TensorDSE"` to the `launch.json`, which might need to be created first.
 
 Select `TensorDSE->Tasks->application->run` from the Gradle menu.
 
