@@ -17,10 +17,10 @@
    - CPPSourceGen(CPPSourceGen-Python-Package)
    - C++ Inference Backend(cpp_backend)
    - Python Backend(py_backend)
-   - Usage[https://github.com/alxhoff/TensorDSE/wiki/Usage]
+   - Usage(https://github.com/alxhoff/TensorDSE/wiki/Usage)
    - Deprecated
        * [Prepare Work Environment](Prepare-Work-Environment)
            * [Docker](Docker)
            * [Flatbuffers](Flatbuffers)
        * [Mapping Custom Operations of TF Lite models to run on the Coral Edge TPU USB Hardware Accelerator](https://github.com/alxhoff/TensorDSE/wiki/Mapping-Custom-Operations-of-TF-Lite-models-to-run-on-the-Coral-Edge-TPU-USB-Hardware-Accelerator)
-       * [Usage][https://github.com/alxhoff/TensorDSE/wiki/Deprecated-Usage]
+       * [Usage](https://github.com/alxhoff/TensorDSE/wiki/Deprecated-Usage)
