@@ -13,7 +13,7 @@
    - [Inference Operation Benchmarking](Inference-Operation-Benchmarking)
    - [Docker Environment](Docker)
 3. [Deployment](Deployment)
-   - [ModelLab](https://github.com/alxhoff/TensorDSE/ModelLab-Python-Package)
+   - [ModelLab](ModelLab-Python-Package)
    - [CPPSourceGen](https://github.com/alxhoff/TensorDSE/CPPSourceGen-Python-Package)
    - [C++ Inference Backend](https://github.com/alxhoff/TensorDSE/cpp_backend)
    - [Python Backend](https://github.com/alxhoff/TensorDSE/py_backend)
