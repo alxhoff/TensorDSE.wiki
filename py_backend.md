@@ -1,5 +1,8 @@
 # The Python Backend
 Path: [py_backend](https://github.com/alxhoff/TensorDSE/tree/master/deployment/py_backend)
+The python backend is responsible for:
+    - Compiling the cpp_interface library using CFFI, thereby generating the cpp_interface.so under the [py_backend](https://github.com/alxhoff/TensorDSE/tree/master/deployment/py_backend) directory.
+    - Providing a wrapper around the call to the C++ function distributed_inference_interface() from the compiled cpp_interface library
 
 ## The cpp_backend Script
 Path: [cpp_backend.py](https://github.com/alxhoff/TensorDSE/blob/master/deployment/py_backend/cpp_backend.py)
