@@ -77,3 +77,5 @@ nvcc --version
 # Tensorflow
 
 When building Tensorflow the configure stage will search for the CUDA headers on your system, on Arch the headers sit in an unusual place, at least for me they sit in `/opt/cuda/targets/x86_64-linux`. The configure step of Tensorflow's build will not find them unless you export this location to `TF_CUDA_PATHS`, ie. add `export TF_CUDA_PATHS="/opt/cuda/targets/x86_64-linux"` to your `~/.bashrc`.
+
+The same thing goes for `nvcc` which will by default be searched for in `bin` and `local/cuda/bin`, whereas on my system at least it can be found in `/opt/cuda/bin/nvcc`. So either symlink it into `local/cuda/bin` or set the environment variable "CUDA_TOOLKIT_PATH" to point to `/opt/cuda/bin, ie. add `export CUDA_TOOLKIT_PATH="/opt/cuda/bin" to your `~/.bashrc`.
