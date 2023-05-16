@@ -73,3 +73,7 @@ Which version of `cudnn` is required for which version of `cuda` can be found [h
 ```
 nvcc --version
 ```
+
+# Tensorflow
+
+When building Tensorflow the configure stage will search for the CUDA headers on your system, on Arch the headers sit in an unusual place, at least for me they sit in `/opt/cuda/targets/x86_64-linux`. The configure step of Tensorflow's build will not find them unless you export this location to `TF_CUDA_PATHS`, ie. add `export TF_CUDA_PATHS="/opt/cuda/targets/x86_64-linux"` to your `~/.bashrc`.
