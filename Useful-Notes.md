@@ -73,9 +73,3 @@ Which version of `cudnn` is required for which version of `cuda` can be found [h
 ```
 nvcc --version
 ```
-
-# Tensorflow
-
-When building Tensorflow the configure stage will search for the CUDA headers on your system, on Arch the headers sit in an unusual place, at least for me they sit in `/opt/cuda/targets/x86_64-linux`. The configure step of Tensorflow's build will not find them unless you export this location to `TF_CUDA_PATHS`, ie. add `export TF_CUDA_PATHS="/opt/cuda/targets/x86_64-linux"` to your `~/.bashrc`.
-
-The same thing goes for `nvcc` which will by default be searched for in `bin` and `local/cuda/bin`, whereas on my system at least it can be found in `/opt/cuda/bin/nvcc`. So either symlink it into `local/cuda/bin` or set the environment variable "CUDA_TOOLKIT_PATH" to point to `/opt/cuda/bin`, ie. add `export CUDA_TOOLKIT_PATH="/opt/cuda/bin"` to your `~/.bashrc`. There is only one problem now, if `CUDA_TOOLKIT_PATH` is set, `cuda.h` will also be looked for in this path. I decided thus to add the sub-directory path `targets/x86_64-linux/include` to the `_header_paths` function in `third_party/gpus/find_cuda_config.py` and keep `CUDA_TOOLKIT_PATH` set whilst removing `TF_CUDA_PATHS`.
