@@ -16,6 +16,10 @@ Please note [this](https://wiki.archlinux.org/title/Visual_Studio_Code#Extension
 
 Click the Extensions view on the left hand side or press `Ctrl+Shift+X`. Search for and install `Extensions Pack for Java` and `Gradle Tasks`.
 
+### Default java version
+
+You will need to be using JDK11 for this project, set `java.import.gradle.java.home` to the JDK11 location (for me it was `/usr/lib/jvm/java-11-openjdk`) for JDK11 to be used by default by Gradle.
+
 ### Opening Project
 
 Firstly open the [`DSE`](https://github.com/alxhoff/TensorDSE/tree/master/Mapping%20DSE) folder from `File->Open Folder`. Note you will not have a good time if you open the main repository folder in VSCode, as this will not trigger VSCode to recognize the Java project.
