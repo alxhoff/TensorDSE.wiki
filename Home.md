@@ -42,21 +42,3 @@ For a complete implementation of the work proposed in the original thesis there 
 - Models containing Coral TPU operations must be able to be deployed, according to a generated mapping, to execute specific inference operations on the target execution unit, either the CPU, GPU or TPU.
 
 These works have been developed and a complete flow is in the process of being completed.
-
-## Current Functional Blocks
-
-### Coral TPU USB Communication Benchmarking ([Daniel](https://github.com/duclos-cavalcanti))
-
-Found [here](https://github.com/alxhoff/TensorDSE/tree/master/Coral%20USB%20Benchmarking).
-
-### Inference Model Operation Benchmarking ([Daniel](https://github.com/duclos-cavalcanti))
-
-Found [here](https://github.com/alxhoff/TensorDSE/tree/master/Inference%20Operation%20Benchmarking).
-
-### Mapping Custom Operations of TF Lite models to run on the Coral Edge TPU USB Hardware Accelerator ([Ala](https://github.com/starkaf))
-
-Found [here](https://github.com/alxhoff/TensorDSE/tree/master/deployment/Model%20Splitting).
-
-### OpenDSE Mapping ([Alex](https://github.com/alxhoff))
-
-Found [here](https://github.com/alxhoff/TensorDSE/tree/master/Mapping%20DSE).
