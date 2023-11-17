@@ -68,6 +68,15 @@ Similarly `cudnn` packages can be found [here](https://archive.archlinux.org/pac
 
 Which version of `cudnn` is required for which version of `cuda` can be found [here](https://docs.nvidia.com/deeplearning/cudnn/support-matrix/index.html).
 
+### Python CUDA
+
+Specific Python CUDA version can be installed using pip
+
+```
+ python3 -m pip install cuda-python==11.8.0
+```
+
+
 ### Check CUDA version
 
 ```
