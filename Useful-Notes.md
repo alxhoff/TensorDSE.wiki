@@ -82,3 +82,15 @@ Specific Python CUDA version can be installed using pip
 ```
 nvcc --version
 ```
+
+## Python VENV
+
+If versions are being a pain the ass then using a Python virtual environment might help iron out these issues. Check [here](https://www.tensorflow.org/install/source#tested_build_configurations) for version compatibilities.
+
+```
+python3 -m venv tensornas
+source tensornas/bin/activate
+python3 -m pip install --upgrade pip
+python3 -m pip install tensorflow[and-cuda]==2.12.0
+python3 -m pip install cuda-python==11.8.0
+```
