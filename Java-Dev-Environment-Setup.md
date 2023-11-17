@@ -25,8 +25,7 @@ You will need to be using JDK11 for this project, set `java.import.gradle.java.h
 If you're getting an error like
 
 ```
-bad class file: /home/alxhoff/.gradle/caches/modules-2/files-2.1/com.github.SDARG.opt4j/opt4j-core/-SNAPSHOT/aa19f1fdb939b42dc1d52f86fd8e87169e8626b0/opt4j-core--SNAPSHOT.jar(org/opt4j/core/config/Icons.class)
-    class file has wrong version 55.0, should be 52.0 
+bad class file: /home/alxhoff/.gradle/caches/modules-2/files-2.1/com.github.SDARG.opt4j/opt4j-core/-SNAPSHOT/aa19f1fdb939b42dc1d52f86fd8e87169e8626b0/opt4j-core--SNAPSHOT.jar(org/opt4j/core/config/Icons.class) class file has wrong version 55.0, should be 52.0 
 ```
 
 This is a result of using `java-8-openjdk` for example instead of `java-11-openjdk`. On arch run `sudo archlinux-java set java-11-openjdk` to set java 11. Check which version you are running with `archlinux-java status`.
