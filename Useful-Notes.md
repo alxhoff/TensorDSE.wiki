@@ -29,6 +29,11 @@ For example my `.bashrc` entries for CUDA currently look like.
 nvcc --version
 ```
 
+```
+import tensorflow as tf
+print(tf.__version__)
+```
+
 ## Installing
 
 ### Arch Version
