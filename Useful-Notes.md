@@ -66,7 +66,7 @@ Use `--nodeps` if necessary.
 
 Similarly `cudnn` packages can be found [here](https://archive.archlinux.org/packages/c/cudnn/) and `cuda-tools` packages can be found [here](https://archive.archlinux.org/packages/c/cuda-tools/).
 
-Which version of `cudnn` is required for which version of `cuda` can be found [here](https://docs.nvidia.com/deeplearning/cudnn/support-matrix/index.html).
+Which version of `cudnn` is required for which version of `cuda` can be found [here](https://docs.nvidia.com/deeplearning/cudnn/support-matrix/index.html) and [here](https://www.tensorflow.org/install/source#gpu).
 
 ### Python CUDA
 
