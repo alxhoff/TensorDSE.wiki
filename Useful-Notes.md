@@ -99,3 +99,7 @@ python3 -m pip install --upgrade pip
 python3 -m pip install tensorflow[and-cuda]==2.12.0
 python3 -m pip install cuda-python==11.8.0
 ```
+
+## XLA_FLAGS error
+
+If you are presented with an error mentioning the XLA_FLAGS see [this](https://github.com/tensorflow/tensorflow/issues/57055), and [this](https://stackoverflow.com/questions/42708389/how-to-set-environment-variables-in-pycharm) if using Pycharm.
