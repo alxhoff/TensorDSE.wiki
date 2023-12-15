@@ -29,10 +29,17 @@ For example my `.bashrc` entries for CUDA currently look like.
 nvcc --version
 ```
 
+### Tensorflow
 ```
 import tensorflow as tf
 print(tf.__version__)
 ```
+### CuDNN
+```
+sudo find / -name "cudnn_version.h"
+cat /usr/include/cudnn_version.h | grep CUDNN_MAJOR -A 2
+```
+
 
 ## Installing
 
